@@ -1,0 +1,3 @@
+Exact secant, Jacobian, eigenvalue and action identities: 1284 weighted chords.
+Exact independent convex clipping comparisons: 90 weighted polygon pairs.
+Floating-point geometric checks: 396 optimal disk polygons and 4176 Fourier responses.

@@ -1,0 +1,228 @@
+\documentclass[12pt,a4paper]{article}
+\usepackage[hmargin=25mm,vmargin=24mm]{geometry}
+\usepackage{amsmath,amssymb,amsthm,fontspec,unicode-math,tikz}
+\usepackage[hidelinks]{hyperref}
+\setmainfont{Times New Roman}
+\setmathfont{texgyretermes-math.otf}
+\setlength{\parskip}{6bp}
+\setlength{\parindent}{1.15em}
+\setlength{\emergencystretch}{2em}
+\raggedbottom
+\AtBeginDocument{\fontsize{12bp}{19bp}\selectfont}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{proposition}[theorem]{Proposition}
+\newcommand{\R}{\mathbb R}
+\newcommand{\dd}{\mathrm d}
+\newcommand{\intr}{\operatorname{int}}
+\newcommand{\osc}{\operatorname{osc}}
+\hypersetup{pdftitle={A secant map for best polygonal approximation},pdfauthor={Zirun Nie}}
+\begin{document}
+\begin{center}
+{\fontsize{19bp}{23bp}\selectfont\bfseries A secant map for best polygonal approximation\par}
+\vspace{5pt}{\large Zirun Nie\par}Qiuzhen College, Tsinghua University\par
+10 December 2026 \quad Version 1.0
+\end{center}
+\noindent\textbf{Abstract.}
+We construct an exact area-preserving map whose convex periodic orbits are the stationary free polygons for approximation of an oval in symmetric-difference area. Its minimum action over convex \(n\)-cycles gives the best approximation error for every \(n\geq3\). This answers the area question posed by Tabachnikov at the Heidelberg billiards workshop. The construction also allows distinct penalties for missing and excess area. The phase space is an explicit bounded annulus, and the two eigendirections of the derivative are tangents to the oval at the ends of a secant. For ellipses we compute all minimizers and their actions. At a disk, two-sided differentiability of every optimal error under a deformation forces its normal velocity to be infinitesimally affine. The jump between one-sided derivatives controls each higher Fourier coefficient uniformly in its order.
+
+\section{The quarter points of a side}
+Let \(K\) be a compact planar convex body whose boundary is a \(C^2\) simple closed curve of strictly positive curvature. Call this boundary an oval and orient it counterclockwise. Write \(|E|\) for area. Among convex polygons \(P\) with at most \(n\) sides consider the minimum
+\begin{equation}
+  D_n(K)=\min_P E_K(P),\qquad
+  E_K(P)=\alpha |K\setminus P|+\beta |P\setminus K|,
+  \qquad \alpha,\beta>0.
+  \label{eq:error}
+\end{equation}
+The usual symmetric-difference area has \(\alpha=\beta=1\). A free polygon can meet the oval twice on one side. At a stationary side these crossings must cut out a centered interval. For equal weights the crossings are the quarter points, as in Figure~\ref{fig:square}. The two points determine the edge, and at each vertex there is exactly one way to continue a strictly convex trajectory. The resulting iteration preserves ordinary planar area.
+
+Eggleston's Dowker-type theorem concerns the convexity of the sequence of symmetric-difference errors \cite{egg}. Weighted deviations and the corresponding theorem of G. Fejes T\'oth are discussed in \cite{bmp}. Albers and Tabachnikov connected the inscribed and circumscribed approximation problems to actions of monotone twist maps and asked about free symmetric-difference approximation \cite[p.~22]{at}. Tabachnikov posed the area question separately in the Heidelberg list \cite{heid}. We obtain an exact periodic-action formula for this free problem. The first-order side balance is also useful in its classical approximation setting. The assertions here concern its global dynamics, action and inverse variation.
+
+\begin{figure}[htb]
+\centering
+\begin{tikzpicture}[x=2.05cm,y=1.55cm]
+  \draw[line width=.65pt] (0,0) circle[radius=1];
+  \draw[densely dashed] (-.89443,-.89443) -- (-.89443,.89443) -- (.89443,.89443) -- (.89443,-.89443);
+  \draw[line width=1.1pt] (-.89443,-.89443) -- (.89443,-.89443);
+  \fill (-.89443,-.89443) circle[radius=1.45pt] node[below left] {\(x\)};
+  \fill (-.44721,-.89443) circle[radius=1.45pt] node[above] {\(a\)};
+  \fill (.44721,-.89443) circle[radius=1.45pt] node[above] {\(b\)};
+  \fill (.89443,-.89443) circle[radius=1.45pt] node[below right] {\(y\)};
+\end{tikzpicture}
+\caption{An affine image of the minimizing square and the disk. The oval crosses the solid side at \(a,b\); their chord occupies the middle half of \(xy\).}
+\label{fig:square}
+\end{figure}
+
+Put
+\[
+       h=\frac{\alpha}{2\beta},\qquad A=1+h,\qquad
+       g=1+2h=\frac{\alpha+\beta}{\beta}.
+\]
+For outward normal angles \(s,t\) let \(a=\gamma(s)\), \(b=\gamma(t)\), where \(\gamma\) parametrizes the oval by its normal angle. Use ordered pairs in the cylinder \(0<t-s<\pi\) modulo simultaneous shifts by \(2\pi\). Define \(L=AK+(-hK)\), a Minkowski sum, and put \(\mathcal A=\intr L\setminus K\). Write \([v,w]\) for the oriented determinant and let \(\lambda_z(v)=[z,v]/2\). Its exterior derivative is planar area.
+
+\begin{theorem}\label{th:map}
+The formulas
+\begin{equation}
+    x=Aa-hb,\qquad y=Ab-ha,\qquad T(x)=y
+    \label{eq:construction}
+\end{equation}
+define a diffeomorphism of \(\mathcal A\). It is exact area-preserving, with one-step action
+\begin{equation}
+    S(x)=g\int_{\gamma|[s,t]}\lambda,\qquad T^*\lambda-\lambda=\dd S.
+    \label{eq:action}
+\end{equation}
+The map extends continuously as the identity on \(\partial K\), and as an involution exchanging the two opposite normal directions on \(\partial L\). For every \(n\geq3\),
+\begin{equation}
+        D_n(K)=\beta\left(\min_{\text{convex }n\text{-cycles of }T}
+                   \sum_{i=1}^n S(x_i)-|K|\right).
+        \label{eq:main}
+\end{equation}
+A convex cycle means that its successive distinct vertices form the counterclockwise boundary of a strictly convex polygon. These cycles are exactly the strictly convex stationary \(n\)-gons in that orientation. Here a strictly convex polygon means that every interior angle is strictly between zero and \(\pi\).
+\end{theorem}
+
+\section{A global map on a bounded annulus}
+Let \(X(s,t)=Aa-hb\) and \(Y(s,t)=Ab-ha\). The line through \(a,b\) intersects \(K\) exactly in the segment \([a,b]\). Thus both extended points lie outside \(K\). A point \(Aa-hb\) is on the boundary of \(L\) only if a common support functional is maximized at \(a\) on \(K\) and at \(-b\) on \(-K\). This requires opposite normal angles. Consequently \(X,Y\) lie in \(\mathcal A\). The body \(L=K+h(K-K)\) contains \(K\) in its interior.
+
+In the coordinates \((s,t)\), both Jacobian determinants equal \(-Ah[\gamma'(s),\gamma'(t)]\), which never vanishes. At \(t=s\) both maps extend as \(\gamma(s)\). At \(t=s+\pi\) the first map is the support point of \(L\) with normal angle \(s\), and the second is the support point with normal angle \(s+\pi\). The closed cylinder is compact and its two boundary components map to the two boundary components of the closed annulus. Each interior map is therefore proper, with nonempty image both open and closed in the connected annulus. Each is a finite covering. A loop at constant \(t-s\) winds once about any fixed point in \(\intr K\): shrink \(t-s\) continuously to zero and use the positive orientation of \(\gamma\). The induced map on the fundamental group of an annulus thus has image containing a generator. A connected covering with this property has one sheet. Hence \(X\) and \(Y\) are diffeomorphisms, including continuous homeomorphic extensions to the closed annuli. This gives \(T=Y\circ X^{-1}\) and both boundary rules.
+
+Expanding the two determinants in \(\lambda\) gives
+\[
+     Y^*\lambda-X^*\lambda
+      =(A^2-h^2)(b^*\lambda-a^*\lambda)
+      =g(b^*\lambda-a^*\lambda).
+\]
+Here \(a,b\) are the two endpoint maps on the cylinder. Differentiating the integral of \(\lambda\) along the indicated arc gives precisely the difference of its endpoint values. This proves \eqref{eq:action}. Its exterior derivative proves preservation of area. A change of origin adds a coboundary to \(S\), so its sum around a periodic orbit is unaffected. Invertible orientation-preserving affine changes conjugate the maps, since the cyclic order of tangent directions and the shorter-than-a-half-turn condition are preserved.
+
+The local differential also describes which maps have this construction with two curve germs allowed.
+\begin{proposition}\label{prop:local}
+At \(x\) the derivative \(DT\) has eigendirections tangent to the oval at \(a,b\), with respective eigenvalues \(-h/A,-A/h\). Conversely a \(C^1\) planar local diffeomorphism \(F\) with determinant one and constant trace \(-h/A-A/h\) has a local representation \eqref{eq:construction} for two regular curve germs with transverse tangent directions. The two endpoint maps are uniquely determined, with their ordering fixed by \(h\).
+\end{proposition}
+\begin{proof}
+Variation of \(a\) alone gives \((\dd x,\dd y)=(A\,\dd a,-h\,\dd a)\). Variation of \(b\) gives the other eigenvalue. Conversely, invert the two linear equations to recover
+\[
+    a(x)=\frac{A x+h F(x)}{g},\qquad
+    b(x)=\frac{h x+A F(x)}{g}.
+\]
+The stipulated trace and determinant give two distinct fixed eigenvalues. Each endpoint derivative has rank one and kills the eigenline corresponding to the other endpoint. Each image is locally a regular curve by the constant rank theorem. The two tangent directions at the image points are the two distinct eigenlines, since the derivatives are scalar polynomials in \(DF\). Coordinates along the two curves supply local product coordinates because the kernels intersect trivially. Substitution recovers \(F\).
+\end{proof}
+
+\section{First variation and the missing caps}
+For a genuine \(m\)-gon, move one supporting line while the other supporting lines stay fixed. The \(m\) vertices and the combinatorial type persist under all sufficiently small such variations. With arclength \(l\) along the chosen edge \(e\), the possible signed outward normal velocities are all affine functions \(V(l)\), obtained by translating and rotating that line. Using
+\[
+  E_K(P)=\alpha|K|+\beta|P|-(\alpha+\beta)|K\cap P|
+\]
+gives the first variation
+\begin{equation}
+   \int_e V(l)\bigl(\beta-(\alpha+\beta)\mathbf1_K(l)\bigr)\,\dd l .
+   \label{eq:variation}
+\end{equation}
+Indeed, after division by the variation parameter the swept strips have limiting widths \(V(l)\). Corner triangles have area of second order. Along a fixed line the boundary of a strictly convex body contains at most two points; dominated convergence proves the same strip formula with the intersection indicator.
+
+Writing the side as \(x+u(y-x)\), \(0\leq u\leq1\), stationarity for \(V=1,u\) requires that the portion in \(K\) have length fraction \(1/g\) and mean parameter \(1/2\). Convexity makes this portion an interval, so its endpoints are
+\begin{equation}
+      a=x+\frac h g(y-x),\qquad b=x+\frac A g(y-x).
+      \label{eq:balance}
+\end{equation}
+These identities invert to \eqref{eq:construction}. Conversely, \eqref{eq:balance} on every side makes \eqref{eq:variation} vanish for every variation, since the supporting lines are independent local coordinates for genuine convex \(m\)-gons. In particular every vertex of a stationary polygon is outside \(K\).
+
+There are exactly two directed secants from \(x\in\mathcal A\) with this balance, corresponding to the rays from \(x\) toward \(T(x)\) and \(T^{-1}(x)\). Indeed, either the near and far normal angles advance by less than \(\pi\), or the reversed ordered pair has that property. The global inverses for \(X,Y\) give one of each kind. The rays are distinct, since a ray through the interior of \(K\) has unique near and far crossings. A balanced secant at \(\partial L\) is unique, by the support-point condition for \(L\). It cannot occur at a vertex of a genuine stationary polygon, where the incident edges give two distinct balanced rays into \(K\).
+
+Among the two rays toward \(K\), the forward ray to \(T(x)\) is the clockwise one in the sector from \(x\) subtended by \(K\). This sector has angle less than \(\pi\). To check the order, deform \(K\) to a disk by Minkowski interpolation, keeping the normal angles of the forward pair fixed. The support point with each given normal varies continuously, and the inverse on the other sheet varies continuously by the inverse function theorem and uniqueness. Throughout the deformation the rays stay distinct in their common sector. For a disk, the chord with increasing normal angles advances counterclockwise around the disk; at its starting vertex it is the clockwise ray toward the disk, as is also seen in Figure~\ref{fig:square} or in \eqref{eq:disk}. At a counterclockwise convex polygon vertex the outgoing ray is clockwise of the ray back to the preceding vertex, since the exterior turn is strictly between zero and \(\pi\). Thus at every vertex the forward branch is selected. Conversely every convex cycle satisfies the side balance and is stationary.
+
+\begin{lemma}\label{lem:min}
+For \(n\geq3\), the minimum in \eqref{eq:error} is attained by a genuine \(n\)-gon.
+\end{lemma}
+\begin{proof}
+An inscribed triangle of positive area has error strictly below \(\alpha|K|\). In any sublevel at least a fixed positive amount below \(\alpha|K|\), the areas \(|K\cap P|\) are bounded away from zero, by the expression preceding \eqref{eq:variation}. Also \(\beta|P\setminus K|\leq E_K(P)\) bounds \(|P|\). Consider a minimizing sequence. Its compact convex intersections with \(K\) have a Hausdorff convergent subsequence by compactness for convex bodies in a fixed ball. Area is continuous under this convergence, so the limiting intersection contains an interior disk. A smaller concentric disk lies in all sufficiently late intersections, by uniform convergence of support functions. The convex hull of that disk and a vertex escaping to infinity would have unbounded area. Thus all vertices are bounded. Passing to another subsequence gives a limiting convex polygon with at most \(n\) sides and the limiting error, by area continuity (or dominated convergence of the indicators off the boundary). The same estimates rule out degeneration to a segment.
+
+Let the resulting minimizer have \(m\) genuine sides. It is stationary under variations of those sides, so every vertex is strictly outside \(K\). If \(m<n\), cutting off a sufficiently small corner outside \(K\) adds one side, reduces excess area and leaves missing area fixed. This contradicts minimality.
+\end{proof}
+
+Take a convex cycle and let \(H_i\) be the closed left half-plane of its oriented edge \(x_i x_{i+1}\). Every cut segment \(K\cap\partial H_i=[a_i,b_i]\) lies in the relative interior of that edge, hence strictly inside every other \(H_j\). The missing caps \(K\setminus H_i\) are pairwise disjoint. To see this, the \(j\)-th cap, including its cut segment, is convex and disjoint from \(\partial H_i\): on that line the only points of \(K\) are in the strict interior of \(H_j\). Its cut segment is inside \(H_i\), so by connectedness its whole cap is inside \(H_i\). This also shows that the full missing area is the sum of the cap areas. The positively oriented arc from \(a_i\) to \(b_i\) bounds the cap to the right of the directed chord; closing it by the reversed chord gives area
+\[
+       \int_{a_i}^{b_i}\lambda-\tfrac12[a_i,b_i].
+\]
+The shoelace area of \(P\) is \(\tfrac12\sum_i[x_i,x_{i+1}]\). Since \([x_i,x_{i+1}]=g[a_i,b_i]\), all chord terms cancel in
+\[
+  E_K(P)=\beta(|P|-|K|)+(\alpha+\beta)|K\setminus P|.
+\]
+The result is \(\beta(\sum_i S(x_i)-|K|)\). Lemma~\ref{lem:min} puts a global minimizer among convex cycles, and each convex cycle is an admissible polygon. This finishes Theorem~\ref{th:map}.
+
+\section{The ellipse and variation of its error sequence}
+For the unit disk \(B\), identify the plane with \(\mathbb C\) and write \(a=e^{i(\phi-u)}\), \(b=e^{i(\phi+u)}\), \(0<u<\pi/2\). Then
+\begin{equation}
+   x=e^{i\phi}(\cos u-ig\sin u),\qquad
+   y=e^{i\phi}(\cos u+ig\sin u).
+   \label{eq:disk}
+\end{equation}
+The radius \((\cos^2u+g^2\sin^2u)^{1/2}\) is preserved and strictly increasing in \(u\). The angular step \(2\arctan(g\tan u)\) increases from zero to \(\pi\). A convex \(n\)-cycle must have step \(2\pi/n\); all such cycles are regular \(n\)-gons, differing only by a rotation. With
+\[
+        u_n=\arctan\!\left(\frac{\tan(\pi/n)}{g}\right)
+\]
+their radius is \((\cos^2(\pi/n)+g^{-2}\sin^2(\pi/n))^{-1/2}\) and the one-step action is \(gu_n\). The minimum is consequently
+\begin{equation}
+      D_n(B)=\beta(gn u_n-\pi).
+      \label{eq:diskerror}
+\end{equation}
+For an ellipse \(E=M B+c\) with \(M\) invertible, the minimum is \(|\det M|D_n(B)\) and every minimizer is the corresponding affine image of a minimizing regular polygon. As a check, for equal unit weights the expansion of \eqref{eq:diskerror} begins with \(\pi^3/(4n^2)\).
+
+We next ask what the entire error sequence detects to first order. Suppose \(K_t\) are ovals for small positive and negative \(t\), with \(K_0=B\), and their radial functions about the origin have the uniform expansion
+\[
+     r_t(\theta)=1+t f(\theta)+o(|t|).
+\]
+Here \(f\) is a continuous real \(2\pi\)-periodic function. Use the Fourier convention \(\widehat f(k)=(2\pi)^{-1}\int_0^{2\pi} f(\theta)e^{-ik\theta}\,\dd\theta\). Write \(D'_{n,+},D'_{n,-}\) for the derivatives from the right and left of \(D_n(K_t)\) at zero.
+
+\begin{theorem}\label{th:rigid}
+For every \(n\geq3\) both one-sided derivatives exist. Put
+\[
+ G_n(\phi)=(\alpha+\beta)\sum_{j=0}^{n-1}
+    \int_{\phi+2\pi j/n-u_n}^{\phi+2\pi j/n+u_n} f(\theta)\,\dd\theta
+       -\beta\int_0^{2\pi} f(\theta)\,\dd\theta .
+\]
+Then \(D'_{n,+}=\min_\phi G_n(\phi)\), \(D'_{n,-}=\max_\phi G_n(\phi)\), and
+\begin{equation}
+   D'_{n,-}-D'_{n,+}
+   \ \geq\ 4(\alpha+\beta)\sin(nu_n)\,|\widehat f(n)|.
+   \label{eq:Fourier}
+\end{equation}
+The factors \(\sin(nu_n)\) are bounded away from zero for fixed positive weights. All \(D_n(K_t)\) are two-sided differentiable at zero if and only if \(f\) is the normal velocity of an affine deformation. All derivatives vanish if and only if this deformation is area-preserving to first order.
+\end{theorem}
+\begin{proof}
+First keep a minimizing regular polygon \(P\) of the disk fixed and let \(\phi\) be the normal angle of one side. On the unit circle the missing arcs of \(P\) are exactly the \(n\) open intervals occurring in \(G_n\). On the part of the boundary outside \(P\), radial growth of \(K\) increases weighted error at rate \(\alpha\); on the part inside \(P\) it decreases error at rate \(\beta\). A direct polar area integral gives a precise form that also allows the polygon to vary. If \(t_j\to0\) and polygons \(P_j\) converge in Hausdorff distance to this \(P\), then
+\[
+  \frac{E_{K_{t_j}}(P_j)-E_B(P_j)}{t_j}
+  =\int_0^{2\pi}\frac1{t_j}
+     \int_1^{r_{t_j}(\theta)}
+       \bigl(\alpha-(\alpha+\beta)\mathbf1_{P_j}(r e^{i\theta})\bigr)
+              r\,\dd r\,\dd\theta
+  \ \longrightarrow\ G_n(\phi).
+\]
+At every angle except the finitely many crossings, all points in the shrinking radial interval eventually lie on the same side of \(\partial P_j\) as \(e^{i\theta}\) lies of \(\partial P\). For interior points this follows from support-function convergence and a small interior ball. The uniform radial expansion supplies a constant integrable bound.
+
+Optimizers \(P_t\) for \(K_t\) are uniformly bounded as \(t\to0\). The proof of Lemma~\ref{lem:min} applies with one fixed inner triangle and a common outer ball. Every limiting polygon is optimal for \(B\), since \(|E_{K_t}(Q)-E_B(Q)|\leq\max(\alpha,\beta)|K_t\mathbin{\triangle}B|\) uniformly in \(Q\). Thus every such limit is one of the regular minimizers in \eqref{eq:disk}. For \(t>0\) the trial polygon at any fixed rotation bounds the upper derivative by its \(G_n(\phi)\). Conversely \(E_B(P_t)\geq D_n(B)\), and along a subsequence realizing the lower derivative a further subsequence of \(P_t\) converges to a regular minimizer. The polar integral bounds that derivative below by \(\min G_n\). Reversing the inequalities for \(t<0\) gives the maximum.
+
+At frequency \(k=n\), translating each integral and taking its Fourier coefficient gives
+\[
+        \widehat G_n(n)=2(\alpha+\beta)\sin(nu_n)\,\widehat f(n).
+\]
+For a real function \(G\) and \(k\neq0\), subtract the midpoint of its range in the Fourier integral to obtain \(|\widehat G(k)|\leq\osc(G)/2\). This proves \eqref{eq:Fourier}. We have \(0<nu_n<\pi\) and \(nu_n\to\pi/g\in(0,\pi)\), which gives the uniform positive bound. Differentiability for every \(n\) therefore forces \(\widehat f(k)=0\) for \(|k|\geq3\).
+
+The resulting real trigonometric polynomials of degree at most two are precisely the functions
+\[
+    f(\theta)=v\cdot e_\theta+ e_\theta^{\mathsf T}M e_\theta,
+    \qquad e_\theta=(\cos\theta,\sin\theta),
+\]
+for a translation vector \(v\) and a real symmetric \(2\times2\) matrix \(M\). These are the radial velocities of \((I+tM)B+t v\). Conversely this affine path and the given \(K_t\) then have symmetric-difference area \(o(|t|)\). The uniform error comparison above and affine covariance show that every derivative equals \(\operatorname{tr}(M) D_n(B)\). Formula \eqref{eq:diskerror}, or strict positivity of the minimum, gives the last equivalence. An affine change of coordinates transfers the same rigidity statement to an arbitrary ellipse.
+\end{proof}
+
+\section*{Acknowledgment}
+Zirun Nie requested an attack on an independently posed problem and encouraged a move into another part of mathematics. Astra, the GPT-6-family assistant in OpenAI Codex, identified the Heidelberg question, constructed the secant dynamics, derived the periodic action and variation formulas, checked the proofs and prepared the manuscript and companion computations.
+
+\begin{thebibliography}{9}
+\bibitem{at} P. Albers and S. Tabachnikov, \href{https://doi.org/10.2140/pjm.2024.330.1}{Monotone twist maps and Dowker-type theorems}, \emph{Pacific J. Math.} 330 (2024), 1--24.
+\bibitem{bmp} P. Brass, W. Moser and J. Pach, \href{https://doi.org/10.1007/0-387-29929-7}{Research Problems in Discrete Geometry}, Springer (2005), discussion of weighted polygonal approximation.
+\bibitem{egg} H. G. Eggleston, \href{https://doi.org/10.1112/plms/s3-7.1.351}{Approximation to plane convex curves. I. Dowker-type theorems}, \emph{Proc. London Math. Soc.} (3) 7 (1957), 351--377.
+\bibitem{heid} S. Tabachnikov, contribution on approximation by polygons in B. Albach et al., \href{https://arxiv.org/abs/2602.12896}{Open problems in billiards and quantitative symplectic geometry}, arXiv:2602.12896 (2026), subsection on symmetric-difference approximation.
+\end{thebibliography}
+\end{document}
