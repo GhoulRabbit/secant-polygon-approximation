@@ -1,14 +1,10 @@
 \documentclass[12pt,a4paper]{article}
-\usepackage[hmargin=25mm,vmargin=24mm]{geometry}
+\usepackage[hmargin=27mm,top=23mm,bottom=25mm]{geometry}
 \usepackage{amsmath,amssymb,amsthm,fontspec,unicode-math,tikz}
 \usepackage[hidelinks]{hyperref}
 \setmainfont{Times New Roman}
 \setmathfont{texgyretermes-math.otf}
-\setlength{\parskip}{6bp}
-\setlength{\parindent}{1.15em}
 \setlength{\emergencystretch}{2em}
-\raggedbottom
-\AtBeginDocument{\fontsize{12bp}{19bp}\selectfont}
 \newtheorem{theorem}{Theorem}[section]
 \newtheorem{lemma}[theorem]{Lemma}
 \newtheorem{corollary}[theorem]{Corollary}
@@ -18,11 +14,18 @@
 \newcommand{\intr}{\operatorname{int}}
 \newcommand{\osc}{\operatorname{osc}}
 \hypersetup{pdftitle={A secant map for best polygonal approximation},pdfauthor={Zirun Nie}}
+\setlength{\parskip}{6bp}
+\setlength{\parindent}{1.15em}
+\raggedbottom
+\widowpenalty=6500
+\clubpenalty=6500
+\AtBeginDocument{\fontsize{12bp}{19bp}\selectfont}
 \begin{document}
 \begin{center}
 {\fontsize{19bp}{23bp}\selectfont\bfseries A secant map for best polygonal approximation\par}
-\vspace{5pt}{\large Zirun Nie\par}Qiuzhen College, Tsinghua University\par
-10 December 2026 \quad Version 1.0
+\vspace{6pt}{\large Zirun Nie\par}
+{\small Qiuzhen College, Tsinghua University\par}
+\vspace{3pt}Version 1.0, 10 December 2026
 \end{center}
 \noindent\textbf{Abstract.}
 We construct an exact area-preserving map whose convex periodic orbits are the stationary free polygons for approximation of an oval in symmetric-difference area. Its minimum action over convex \(n\)-cycles gives the best approximation error for every \(n\geq3\). This answers the area question posed by Tabachnikov at the Heidelberg billiards workshop. The construction also allows distinct penalties for missing and excess area. The phase space is an explicit bounded annulus, and the two eigendirections of the derivative are tangents to the oval at the ends of a secant. For ellipses we compute all minimizers and their actions. At a disk, two-sided differentiability of every optimal error under a deformation forces its normal velocity to be infinitesimally affine. The jump between one-sided derivatives controls each higher Fourier coefficient uniformly in its order.

@@ -26,7 +26,7 @@ Serge Tabachnikov posed the area problem in the Heidelberg open-problem list, ar
 
 The Python companion evaluates the map and its differential over rational points of a nonelliptic oval, checks the action against independent exact polygon clipping, and verifies the disk formulas and Fourier response numerically. Independent peer review and Lean formalization are pending. [Verification code](verify.py) · [Recorded output](verification.txt).
 
-PDF SHA-256 `0381da5482f80388d153a5cd04cec31ce0f36fb3d5cd380799618742046bfab4`.
+PDF SHA-256 `9275b983ec4c09ac9b86b364bdc01bf803ad9448c1a69a7787068bdb3f266f7a`.
 
 ## Citation
 
