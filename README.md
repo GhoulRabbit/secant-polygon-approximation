@@ -1,33 +1,45 @@
 # A secant map for best polygonal approximation
 
-Zirun Nie · Qiuzhen College, Tsinghua University · 10 December 2026 · Version 1.0
+Zirun Nie · Qiuzhen College, Tsinghua University · Version 2.0 · 19 December 2026
 
-[Read the paper (PDF)](paper.pdf) · [Paper page](https://ghoulrabbit.github.io/secant-polygon-approximation/) · [TeX source](paper.tex)
+[Read the paper](paper.pdf) · [Paper page](https://ghoulrabbit.github.io/secant-polygon-approximation/) · [TeX source](paper.tex) · [Lean proof guide](lean/README.md) · [Cite this version](CITATION.cff)
 
-## Is the best symmetric-difference approximation of an oval by polygons related to a billiard dynamical system?
+## Does an ellipse cost more to approximate than another oval?
 
-For every smooth positively curved oval and every n ≥ 3, the minimum weighted missing-plus-excess area over free convex n-gons is exactly a minimum of the symplectic action over convex n-periodic orbits of an explicit area-preserving map on a bounded annulus.
+Fix two smooth, strictly positively curved ovals of equal affine length, exactly one of them an ellipse. Approximate each by a free convex n-gon. Charge α per unit area missed and β per unit area in excess. Let q = (β/(α+β))².
 
-With equal weights, each side of a stationary polygon crosses the oval at its quarter points. The appropriate secant has a globally unique forward continuation. The tangent lines at its two crossings are the two eigendirections of the derivative, with constant reciprocal eigenvalues.
+For every sufficiently large n there is exactly one threshold qₙ between zero and one. The ellipse has the larger minimum error for q below qₙ and the smaller one above it. The thresholds eventually decrease to 2/3 from above. Their leading displacement is ((b−1)/(84(1−a))) (2π/n)², with remainder O(n⁻⁴). Here a and b are the first and second moments of affine curvature after normalizing the affine length to 2π. [Theorem 5.2](paper.pdf#page=8) · [Proof of uniqueness](paper.pdf#page=18).
 
-The annulus and its primitive are explicit for all positive penalty weights. For ellipses the minimizing polygons are affine images of regular polygons of a computed radius. Every minimum error has an elementary closed formula.
+Every stationary convex n-gon has the same all-orders expansion, uniformly over 0 < q < 1 after normalization by β(1−q). For analytic ovals the variation in normalized cost is exponentially small. For any fixed penalties, agreement with an ellipse up to o(n⁻⁶) on an unbounded subsequence forces an area-preserving affine equivalence. For q ≠ 2/3, o(n⁻⁴) suffices.
 
-At the disk, two-sided differentiability of the minimum error for every number of sides forces the normal velocity of the deformation to be infinitesimally affine. For each n ≥ 3 the jump of the one-sided derivatives controls the nth Fourier coefficient, with a lower multiplier uniform in n.
+## Which billiard system describes the least symmetric-difference area?
+
+[Tabachnikov’s Heidelberg question](https://arxiv.org/abs/2602.12896) asks for the dynamics behind free polygonal approximation. See also [Albers and Tabachnikov, page 22](https://doi.org/10.2140/pjm.2024.330.1). The secant map extends each chord about its midpoint by the factor (α+β)/β. For equal weights the two crossings sit at the quarter points of the side. The convex periodic orbits are exactly the stationary polygons. [Theorem 1.1](paper.pdf#page=2) gives the minimum action formula for every n ≥ 3.
+
+The new results in version 2 begin in [Section 5](paper.pdf#page=8). The weighted free problem complements the [inscribed and circumscribed higher-order formulas](https://arxiv.org/abs/2311.01121). A [rescaled chord](paper.pdf#page=10) gives uniform estimates through coalescing crossings. A [single periodic phase](paper.pdf#page=12) accounts for all convex stationary polygons. At q = 2/3 the whole fourth-order term vanishes, and [a Hill equation bound](paper.pdf#page=17) recovers strictness from the second moment.
 
 ## 用多边形逼近卵形曲线的最小对称差面积，对应哪一种台球动力系统？
 
-Serge Tabachnikov 在海德堡工作坊问，允许多边形自由穿过卵形曲线时，最小对称差面积和哪个台球系统有关。对称差就是两块图形只有一块覆盖的面积。我们构造了具体的保面积映射。最优多边形每条边的四分之一点和四分之三点都在曲线上；沿顶点走一圈得到周期轨道，把每步作用量加起来便能恢复最小误差。对圆作微小变形时，如果所有边数的最小误差都有双侧导数，变形的一阶部分只能来自仿射变换。
+海德堡问题允许多边形的边穿过曲线。漏掉和多出的面积同价时，最优多边形每条边的两个四等分点都在曲线上。把两点间的弦向两端等量延长，逐边延续，就得到一个保面积的割线映射。沿着凸周期轨道累加作用量，便可求出最小误差。
 
-## Earlier results and problem sources
+第二版追问，仿射周长相同的椭圆和非椭圆，谁更难逼近？边数足够多时，随着漏算相对代价降低，两者的最小误差恰好相等一次。临界参数 qₙ 从上方趋近 2/3。在极限权重处，所有光滑卵形曲线的四阶项同时消失，六阶项仍可识别椭圆。
 
-Serge Tabachnikov posed the area problem in the Heidelberg open-problem list, arXiv:2602.12896, subsection on approximating an oval by polygons in symmetric difference. Albers and Tabachnikov had asked the related action question in Pacific Journal of Mathematics (2024), p. 22. Classical Dowker-type inequalities and weighted free approximation precede this paper. Here the free polygon itself becomes a periodic orbit, with the exact global action identity and first-variation rigidity. [Tabachnikov's Heidelberg problem](https://arxiv.org/abs/2602.12896) · [Albers and Tabachnikov, earlier question on page 22](https://doi.org/10.2140/pjm.2024.330.1) · [Eggleston, Dowker-type theorems](https://doi.org/10.1112/plms/s3-7.1.351).
+## Reproducibility and scope
 
-## Verification
+The [Lean sources and scope](lean/README.md) and [audit](lean/verification.txt) cover 48 named results in eight proof modules. These include the periodic-frame estimate, coefficient comparison, and a conditional maximum and root-location argument. Geometry and uniform asymptotics are proved in the paper. The preprint has no claim of full formalization or independent peer review.
 
-The Python companion evaluates the map and its differential over rational points of a nonelliptic oval, checks the action against independent exact polygon clipping, and verifies the disk formulas and Fourier response numerically. Independent peer review and Lean formalization are pending. [Verification code](verify.py) · [Recorded output](verification.txt).
+Run the following standalone checks with Python 3.10 or later from this directory. They use the standard library.
 
-PDF SHA-256 `9275b983ec4c09ac9b86b364bdc01bf803ad9448c1a69a7787068bdb3f266f7a`.
+[python verify.py](verify.py) checks the secant map, polygon clipping, disk optima and Fourier response. [Output](verification.txt).
+
+[python asymptotics.py](asymptotics.py) solves the crossing equations at four weight ratios on two nonelliptic ovals. [Forty coefficient checks](asymptotics.txt).
+
+[python crossing.py](crossing.py) tests the predicted shift along symmetric stationary branches. [Eight numerical crossings](crossing.txt). These tests do not assume the selected branch is a global optimizer.
+
+Astra, an OpenAI Codex assistant, developed the constructions and proofs, prepared the manuscript and wrote the tests and Lean files.
 
 ## Citation
 
-Zirun Nie. A secant map for best polygonal approximation. Preprint, version 1.0, 10 December 2026. https://ghoulrabbit.github.io/secant-polygon-approximation/
+Zirun Nie. A secant map for best polygonal approximation. Preprint, version 2.0, 19 December 2026. [Fixed version](https://github.com/GhoulRabbit/secant-polygon-approximation/tree/v2.0) · [Original version of 10 December 2026](https://github.com/GhoulRabbit/secant-polygon-approximation/tree/v1.0).
+
+PDF SHA-256 `d48b24a6d9d96fc50833b3bb1aa2a572b45defefb098d26e46eb67ccdf121d99`.

@@ -1,0 +1,65 @@
+Lean (version 4.19.0, x86_64-w64-windows-gnu, commit 6caaee842e94, Release)
+Mathlib pin in lakefile.toml. Fresh build with -DwarningAsError=true.
+Only the named mathematical statements below are checked.
+
+Secant/Kernel.lean  SHA-256 da037788159e4ebe34a9e5bdaa987b542b629dcdff6bdce386fcb7d481faff27
+Secant/CircleNorm.lean  SHA-256 c6ffa0e385f230b4f47dc0f6b4e80855af14c2db48f3343907d8d78799f765ba
+Secant/TailEst.lean  SHA-256 c03c4a8f0d96139ba73e9573dfd62abf85ff4c1bd3e2cd6dbc1674854e933933
+Secant/Hill.lean  SHA-256 07c437471d649ffa4f72192b8f31942bb315caf69f3b770f9b75df66fb8327d5
+Secant/Rigidity.lean  SHA-256 55cd48888a6b81a7c42567bf56dbd05a42e78eea380ac698c8457b8952e9fc39
+Secant/Frame.lean  SHA-256 deda58c13a40543a6ad4223316ee4fb37d57c352e0f83dab474fb424ba4761f0
+Secant/Coefficients.lean  SHA-256 5f4dba5cf1460ed396468c70b908d725d975532071b453cd9a42012ecb1282c1
+Secant/Threshold.lean  SHA-256 dcf8e812286cb7a7625a8146e22c0aa1240e251efda376ce04f4ff24cb6f2943
+Secant.lean  SHA-256 3b42bd3c92ac18c0c2ddcfa4d0dfbf18b1246d8816439683c6b6d5fcf0872411
+
+Secant.weight_bounds  [Classical.choice, Quot.sound, propext]
+Secant.kernel_bound  [Classical.choice, Quot.sound, propext]
+Secant.rms_nn  [Classical.choice, Quot.sound, propext]
+Secant.rms_sq  [Classical.choice, Quot.sound, propext]
+Secant.parseval  [Classical.choice, Quot.sound, propext]
+Secant.rms_add  [Classical.choice, Quot.sound, propext]
+Secant.rms_mul  [Classical.choice, Quot.sound, propext]
+Secant.wave_norm  [Classical.choice, Quot.sound, propext]
+Secant.rms_wave  [Classical.choice, Quot.sound, propext]
+Secant.fc_inner  [Classical.choice, Quot.sound, propext]
+Secant.fc_wave  [Classical.choice, Quot.sound, propext]
+Secant.fc_sub  [Classical.choice, Quot.sound, propext]
+Secant.fc_add  [Classical.choice, Quot.sound, propext]
+Secant.fc_smul  [Classical.choice, Quot.sound, propext]
+Secant.rms_difference  [Classical.choice, Quot.sound, propext]
+Secant.fc_product_bound  [Classical.choice, Quot.sound, propext]
+Secant.high_abs  [Classical.choice, Quot.sound, propext]
+Secant.high_rms  [Classical.choice, Quot.sound, propext]
+Secant.high_partial  [Classical.choice, Quot.sound, propext]
+Secant.high_pointwise  [Classical.choice, Quot.sound, propext]
+Secant.high_control  [Classical.choice, Quot.sound, propext]
+Secant.rms_zero  [Classical.choice, Quot.sound, propext]
+Secant.Solves.smul  [Classical.choice, Quot.sound, propext]
+Secant.Solves.add  [Classical.choice, Quot.sound, propext]
+Secant.kill_minus  [Classical.choice, Quot.sound, propext]
+Secant.decompose  [Classical.choice, Quot.sound, propext]
+Secant.first_wave  [Classical.choice, Quot.sound, propext]
+Secant.resonant_gap  [Classical.choice, Quot.sound, propext]
+Secant.stability  [Classical.choice, Quot.sound, propext]
+Secant.energy_min  [Classical.choice, Quot.sound, propext]
+Secant.energy_rigid  [Classical.choice, Quot.sound, propext]
+Secant.fc_interval  [Classical.choice, Quot.sound, propext]
+Secant.D.coefficient  [Classical.choice, Quot.sound, propext]
+Secant.closed_solution  [Classical.choice, Quot.sound, propext]
+Secant.Frame.two  [Classical.choice, Quot.sound, propext]
+Secant.Frame.stable  [Classical.choice, Quot.sound, propext]
+Secant.Frame.rigid  [Classical.choice, Quot.sound, propext]
+Secant.square_correction  [Classical.choice, Quot.sound, propext]
+Secant.rate_pos  [Classical.choice, Quot.sound, propext]
+Secant.bound_from_moments  [Classical.choice, Quot.sound, propext]
+Secant.Frame.detect  [Classical.choice, Quot.sound, propext]
+Secant.envelope_slope  [Classical.choice, Quot.sound, propext]
+Secant.crossing  [Classical.choice, Quot.sound, propext]
+Secant.pivot  [Classical.choice, Quot.sound, propext]
+Secant.displacement_floor  [Classical.choice, Quot.sound, propext]
+Secant.shift_identity  [Classical.choice, Quot.sound, propext]
+Secant.shift_bound  [Classical.choice, Quot.sound, propext]
+Secant.root_control  [Classical.choice, Quot.sound, propext]
+
+8 proof modules, one aggregate import, 48 theorems.
+Exit status 0.

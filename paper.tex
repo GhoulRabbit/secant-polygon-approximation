@@ -25,10 +25,10 @@
 {\fontsize{19bp}{23bp}\selectfont\bfseries A secant map for best polygonal approximation\par}
 \vspace{6pt}{\large Zirun Nie\par}
 {\small Qiuzhen College, Tsinghua University\par}
-\vspace{3pt}Version 1.0, 10 December 2026
+\vspace{3pt}Version 2.0, 19 December 2026
 \end{center}
 \noindent\textbf{Abstract.}
-We construct an exact area-preserving map whose convex periodic orbits are the stationary free polygons for approximation of an oval in symmetric-difference area. Its minimum action over convex \(n\)-cycles gives the best approximation error for every \(n\geq3\). This answers the area question posed by Tabachnikov at the Heidelberg billiards workshop. The construction also allows distinct penalties for missing and excess area. The phase space is an explicit bounded annulus, and the two eigendirections of the derivative are tangents to the oval at the ends of a secant. For ellipses we compute all minimizers and their actions. At a disk, two-sided differentiability of every optimal error under a deformation forces its normal velocity to be infinitesimally affine. The jump between one-sided derivatives controls each higher Fourier coefficient uniformly in its order.
+We study convex polygons whose sides can cross a given oval. We construct an exact area-preserving map whose convex periodic orbits are precisely the stationary polygons for a weighted symmetric-difference loss. The minimum periodic action gives the optimal error for each number of sides, answering a question of Tabachnikov. For a smooth oval all stationary convex \(n\)-gons have the same error expansion to every algebraic order. For an analytic oval their costs differ by exponentially little. We compare an ellipse with any nonelliptic oval of the same affine length. For all sufficiently large \(n\), varying the relative penalty reverses the ordering of their best errors exactly once. We determine the displacement of the crossing from its limit through a sixth-order expansion and a quantitative inequality for a periodic Hill equation.
 
 \section{The quarter points of a side}
 Let \(K\) be a compact planar convex body whose boundary is a \(C^2\) simple closed curve of strictly positive curvature. Call this boundary an oval and orient it counterclockwise. Write \(|E|\) for area. Among convex polygons \(P\) with at most \(n\) sides consider the minimum
@@ -40,7 +40,7 @@ Let \(K\) be a compact planar convex body whose boundary is a \(C^2\) simple clo
 \end{equation}
 The usual symmetric-difference area has \(\alpha=\beta=1\). A free polygon can meet the oval twice on one side. At a stationary side these crossings must cut out a centered interval. For equal weights the crossings are the quarter points, as in Figure~\ref{fig:square}. The two points determine the edge, and at each vertex there is exactly one way to continue a strictly convex trajectory. The resulting iteration preserves ordinary planar area.
 
-Eggleston's Dowker-type theorem concerns the convexity of the sequence of symmetric-difference errors \cite{egg}. Weighted deviations and the corresponding theorem of G. Fejes T\'oth are discussed in \cite{bmp}. Albers and Tabachnikov connected the inscribed and circumscribed approximation problems to actions of monotone twist maps and asked about free symmetric-difference approximation \cite[p.~22]{at}. Tabachnikov posed the area question separately in the Heidelberg list \cite{heid}. We obtain an exact periodic-action formula for this free problem. The first-order side balance is also useful in its classical approximation setting. The assertions here concern its global dynamics, action and inverse variation.
+Eggleston's Dowker-type theorem concerns the convexity of the sequence of symmetric-difference errors \cite{egg}. Weighted deviations and the corresponding theorem of G. Fejes T\'oth are discussed in \cite{bmp}. Albers and Tabachnikov connected the inscribed and circumscribed approximation problems to actions of monotone twist maps and asked about free symmetric-difference approximation \cite[p.~22]{at}. Tabachnikov posed the area question separately in the Heidelberg list \cite{heid}. We obtain an exact periodic-action formula for this free problem. The freedom to move each side raises a further question. How accurately does the resulting sequence of errors identify the oval? Section~4 studies this question infinitesimally at a disk. Theorems~\ref{th:expansion} and~\ref{th:cross} in Section~5 give a global answer for comparison with an ellipse.
 
 \begin{figure}[htb]
 \centering
@@ -59,15 +59,15 @@ Eggleston's Dowker-type theorem concerns the convexity of the sequence of symmet
 
 Put
 \[
-       h=\frac{\alpha}{2\beta},\qquad A=1+h,\qquad
-       g=1+2h=\frac{\alpha+\beta}{\beta}.
+       \tau=\frac{\alpha}{2\beta},\qquad A=1+\tau,\qquad
+       g=1+2\tau=\frac{\alpha+\beta}{\beta}.
 \]
-For outward normal angles \(s,t\) let \(a=\gamma(s)\), \(b=\gamma(t)\), where \(\gamma\) parametrizes the oval by its normal angle. Use ordered pairs in the cylinder \(0<t-s<\pi\) modulo simultaneous shifts by \(2\pi\). Define \(L=AK+(-hK)\), a Minkowski sum, and put \(\mathcal A=\intr L\setminus K\). Write \([v,w]\) for the oriented determinant and let \(\lambda_z(v)=[z,v]/2\). Its exterior derivative is planar area.
+For outward normal angles \(s,t\) let \(a=\gamma(s)\), \(b=\gamma(t)\), where \(\gamma\) parametrizes the oval by its normal angle. Use ordered pairs in the cylinder \(0<t-s<\pi\) modulo simultaneous shifts by \(2\pi\). Define \(\mathcal{L}=AK+(-\tau K)\), a Minkowski sum, and put \(\mathcal A=\intr \mathcal{L}\setminus K\). Write \([v,w]\) for the oriented determinant and let \(\lambda_z(v)=[z,v]/2\). Its exterior derivative is planar area.
 
 \begin{theorem}\label{th:map}
 The formulas
 \begin{equation}
-    x=Aa-hb,\qquad y=Ab-ha,\qquad T(x)=y
+    x=Aa-\tau b,\qquad y=Ab-\tau a,\qquad T(x)=y
     \label{eq:construction}
 \end{equation}
 define a diffeomorphism of \(\mathcal A\). It is exact area-preserving, with one-step action
@@ -75,7 +75,7 @@ define a diffeomorphism of \(\mathcal A\). It is exact area-preserving, with one
     S(x)=g\int_{\gamma|[s,t]}\lambda,\qquad T^*\lambda-\lambda=\dd S.
     \label{eq:action}
 \end{equation}
-The map extends continuously as the identity on \(\partial K\), and as an involution exchanging the two opposite normal directions on \(\partial L\). For every \(n\geq3\),
+The map extends continuously as the identity on \(\partial K\), and as an involution exchanging the two opposite normal directions on \(\partial \mathcal{L}\). For every \(n\geq3\),
 \begin{equation}
         D_n(K)=\beta\left(\min_{\text{convex }n\text{-cycles of }T}
                    \sum_{i=1}^n S(x_i)-|K|\right).
@@ -85,27 +85,27 @@ A convex cycle means that its successive distinct vertices form the counterclock
 \end{theorem}
 
 \section{A global map on a bounded annulus}
-Let \(X(s,t)=Aa-hb\) and \(Y(s,t)=Ab-ha\). The line through \(a,b\) intersects \(K\) exactly in the segment \([a,b]\). Thus both extended points lie outside \(K\). A point \(Aa-hb\) is on the boundary of \(L\) only if a common support functional is maximized at \(a\) on \(K\) and at \(-b\) on \(-K\). This requires opposite normal angles. Consequently \(X,Y\) lie in \(\mathcal A\). The body \(L=K+h(K-K)\) contains \(K\) in its interior.
+Let \(X(s,t)=Aa-\tau b\) and \(Y(s,t)=Ab-\tau a\). The line through \(a,b\) intersects \(K\) exactly in the segment \([a,b]\). Thus both extended points lie outside \(K\). A point \(Aa-\tau b\) is on the boundary of \(\mathcal{L}\) only if a common support functional is maximized at \(a\) on \(K\) and at \(-b\) on \(-K\). This requires opposite normal angles. Consequently \(X,Y\) lie in \(\mathcal A\). The body \(\mathcal{L}=K+\tau(K-K)\) contains \(K\) in its interior.
 
-In the coordinates \((s,t)\), both Jacobian determinants equal \(-Ah[\gamma'(s),\gamma'(t)]\), which never vanishes. At \(t=s\) both maps extend as \(\gamma(s)\). At \(t=s+\pi\) the first map is the support point of \(L\) with normal angle \(s\), and the second is the support point with normal angle \(s+\pi\). The closed cylinder is compact and its two boundary components map to the two boundary components of the closed annulus. Each interior map is therefore proper, with nonempty image both open and closed in the connected annulus. Each is a finite covering. A loop at constant \(t-s\) winds once about any fixed point in \(\intr K\): shrink \(t-s\) continuously to zero and use the positive orientation of \(\gamma\). The induced map on the fundamental group of an annulus thus has image containing a generator. A connected covering with this property has one sheet. Hence \(X\) and \(Y\) are diffeomorphisms, including continuous homeomorphic extensions to the closed annuli. This gives \(T=Y\circ X^{-1}\) and both boundary rules.
+In the coordinates \((s,t)\), both Jacobian determinants equal \(-A\tau[\gamma'(s),\gamma'(t)]\), which never vanishes. At \(t=s\) both maps extend as \(\gamma(s)\). At \(t=s+\pi\) the first map is the support point of \(\mathcal{L}\) with normal angle \(s\), and the second is the support point with normal angle \(s+\pi\). The closed cylinder is compact and its two boundary components map to the two boundary components of the closed annulus. Each interior map is therefore proper, with nonempty image both open and closed in the connected annulus. Each is a finite covering. A loop at constant \(t-s\) winds once about any fixed point in \(\intr K\): shrink \(t-s\) continuously to zero and use the positive orientation of \(\gamma\). The induced map on the fundamental group of an annulus thus has image containing a generator. A connected covering with this property has one sheet. Hence \(X\) and \(Y\) are diffeomorphisms, including continuous homeomorphic extensions to the closed annuli. This gives \(T=Y\circ X^{-1}\) and both boundary rules.
 
 Expanding the two determinants in \(\lambda\) gives
 \[
      Y^*\lambda-X^*\lambda
-      =(A^2-h^2)(b^*\lambda-a^*\lambda)
+      =(A^2-\tau^2)(b^*\lambda-a^*\lambda)
       =g(b^*\lambda-a^*\lambda).
 \]
 Here \(a,b\) are the two endpoint maps on the cylinder. Differentiating the integral of \(\lambda\) along the indicated arc gives precisely the difference of its endpoint values. This proves \eqref{eq:action}. Its exterior derivative proves preservation of area. A change of origin adds a coboundary to \(S\), so its sum around a periodic orbit is unaffected. Invertible orientation-preserving affine changes conjugate the maps, since the cyclic order of tangent directions and the shorter-than-a-half-turn condition are preserved.
 
 The local differential also describes which maps have this construction with two curve germs allowed.
 \begin{proposition}\label{prop:local}
-At \(x\) the derivative \(DT\) has eigendirections tangent to the oval at \(a,b\), with respective eigenvalues \(-h/A,-A/h\). Conversely a \(C^1\) planar local diffeomorphism \(F\) with determinant one and constant trace \(-h/A-A/h\) has a local representation \eqref{eq:construction} for two regular curve germs with transverse tangent directions. The two endpoint maps are uniquely determined, with their ordering fixed by \(h\).
+At \(x\) the derivative \(DT\) has eigendirections tangent to the oval at \(a,b\), with respective eigenvalues \(-\tau/A,-A/\tau\). Conversely a \(C^1\) planar local diffeomorphism \(F\) with determinant one and constant trace \(-\tau/A-A/\tau\) has a local representation \eqref{eq:construction} for two regular curve germs with transverse tangent directions. The two endpoint maps are uniquely determined, with their ordering fixed by \(\tau\).
 \end{proposition}
 \begin{proof}
-Variation of \(a\) alone gives \((\dd x,\dd y)=(A\,\dd a,-h\,\dd a)\). Variation of \(b\) gives the other eigenvalue. Conversely, invert the two linear equations to recover
+Variation of \(a\) alone gives \((\dd x,\dd y)=(A\,\dd a,-\tau\,\dd a)\). Variation of \(b\) gives the other eigenvalue. Conversely, invert the two linear equations to recover
 \[
-    a(x)=\frac{A x+h F(x)}{g},\qquad
-    b(x)=\frac{h x+A F(x)}{g}.
+    a(x)=\frac{A x+\tau F(x)}{g},\qquad
+    b(x)=\frac{\tau x+A F(x)}{g}.
 \]
 The stipulated trace and determinant give two distinct fixed eigenvalues. Each endpoint derivative has rank one and kills the eigenline corresponding to the other endpoint. Each image is locally a regular curve by the constant rank theorem. The two tangent directions at the image points are the two distinct eigenlines, since the derivatives are scalar polynomials in \(DF\). Coordinates along the two curves supply local product coordinates because the kernels intersect trivially. Substitution recovers \(F\).
 \end{proof}
@@ -124,12 +124,12 @@ Indeed, after division by the variation parameter the swept strips have limiting
 
 Writing the side as \(x+u(y-x)\), \(0\leq u\leq1\), stationarity for \(V=1,u\) requires that the portion in \(K\) have length fraction \(1/g\) and mean parameter \(1/2\). Convexity makes this portion an interval, so its endpoints are
 \begin{equation}
-      a=x+\frac h g(y-x),\qquad b=x+\frac A g(y-x).
+      a=x+\frac \tau g(y-x),\qquad b=x+\frac A g(y-x).
       \label{eq:balance}
 \end{equation}
 These identities invert to \eqref{eq:construction}. Conversely, \eqref{eq:balance} on every side makes \eqref{eq:variation} vanish for every variation, since the supporting lines are independent local coordinates for genuine convex \(m\)-gons. In particular every vertex of a stationary polygon is outside \(K\).
 
-There are exactly two directed secants from \(x\in\mathcal A\) with this balance, corresponding to the rays from \(x\) toward \(T(x)\) and \(T^{-1}(x)\). Indeed, either the near and far normal angles advance by less than \(\pi\), or the reversed ordered pair has that property. The global inverses for \(X,Y\) give one of each kind. The rays are distinct, since a ray through the interior of \(K\) has unique near and far crossings. A balanced secant at \(\partial L\) is unique, by the support-point condition for \(L\). It cannot occur at a vertex of a genuine stationary polygon, where the incident edges give two distinct balanced rays into \(K\).
+There are exactly two directed secants from \(x\in\mathcal A\) with this balance, corresponding to the rays from \(x\) toward \(T(x)\) and \(T^{-1}(x)\). Indeed, either the near and far normal angles advance by less than \(\pi\), or the reversed ordered pair has that property. The global inverses for \(X,Y\) give one of each kind. The rays are distinct, since a ray through the interior of \(K\) has unique near and far crossings. A balanced secant at \(\partial \mathcal{L}\) is unique, by the support-point condition for \(\mathcal{L}\). It cannot occur at a vertex of a genuine stationary polygon, where the incident edges give two distinct balanced rays into \(K\).
 
 Among the two rays toward \(K\), the forward ray to \(T(x)\) is the clockwise one in the sector from \(x\) subtended by \(K\). This sector has angle less than \(\pi\). To check the order, deform \(K\) to a disk by Minkowski interpolation, keeping the normal angles of the forward pair fixed. The support point with each given normal varies continuously, and the inverse on the other sheet varies continuously by the inverse function theorem and uniqueness. Throughout the deformation the rays stay distinct in their common sector. For a disk, the chord with increasing normal angles advances counterclockwise around the disk; at its starting vertex it is the clockwise ray toward the disk, as is also seen in Figure~\ref{fig:square} or in \eqref{eq:disk}. At a counterclockwise convex polygon vertex the outgoing ray is clockwise of the ray back to the preceding vertex, since the exterior turn is strictly between zero and \(\pi\). Thus at every vertex the forward branch is selected. Conversely every convex cycle satisfies the side balance and is stationary.
 
@@ -219,13 +219,420 @@ The resulting real trigonometric polynomials of degree at most two are precisely
 for a translation vector \(v\) and a real symmetric \(2\times2\) matrix \(M\). These are the radial velocities of \((I+tM)B+t v\). Conversely this affine path and the given \(K_t\) then have symmetric-difference area \(o(|t|)\). The uniform error comparison above and affine covariance show that every derivative equals \(\operatorname{tr}(M) D_n(B)\). Formula \eqref{eq:diskerror}, or strict positivity of the minimum, gives the last equivalence. An affine change of coordinates transfers the same rigidity statement to an arbitrary ellipse.
 \end{proof}
 
-\section*{Acknowledgment}
-Zirun Nie requested an attack on an independently posed problem and encouraged a move into another part of mathematics. Astra, the GPT-6-family assistant in OpenAI Codex, identified the Heidelberg question, constructed the secant dynamics, derived the periodic action and variation formulas, checked the proofs and prepared the manuscript and companion computations.
+\section{A change of order as the penalties vary}\label{sec:asymptotics}
 
-\begin{thebibliography}{9}
+Among ovals of a fixed affine length, which are harder to approximate than an ellipse? The answer depends on how much one pays for missing area. For large \(n\) each nonelliptic oval changes sides exactly once. A second question concerns the choice of polygon. On a disk all stationary convex polygons of the same number of sides cost the same. On a smooth oval we will see that their costs still agree to every algebraic order.
+
+From here on the boundary is \(C^\infty\) with strictly positive Euclidean curvature. Reparametrize it by affine arclength \(s\), so \([\gamma',\gamma'']=1\). Let \(L\) be the affine length, \(k\) the affine curvature given by \(\gamma'''=-k\gamma'\), and \(\bar k=L^{-1}\int_0^L k\,\dd s\). We write
+\[
+  h=L/n,\qquad w=g^{-1}=\frac{\beta}{\alpha+\beta},\qquad q=w^2 .
+\]
+Increasing \(q\) makes missing area cheaper relative to excess area. To compare different penalties write
+\[
+             \mathcal D_n(K,q)=\frac{D_n(K)}{\beta(1-q)}.
+\]
+This depends only on \(q\) for fixed \(K,n\). The normalizing factor vanishes relative to \(\beta\) when \(q\) tends to one. Dividing it out makes both limiting problems nondegenerate.
+
+\begin{theorem}\label{th:expansion}
+For \(0<q<1\) the normalized costs of all stationary convex \(n\)-gons have a common asymptotic expansion in even powers of \(h\), uniform over both the polygons and \(q\). Put
+\[
+ C_3=\frac{1}{24},\qquad
+ C_5=\frac{2-3q}{480},\qquad
+ C_7=\frac{17-60q+45q^2}{40320}.
+\]
+With integrals over a full turn,
+\begin{align}
+  \mathcal D_n(K,q)={}&C_3 Lh^2+C_5 h^4\int k\,\dd s \notag\\
+  &+ h^6\left(C_7\int k^2\,\dd s
+         -\frac{4C_5^2}{3C_3}\int(k-\bar k)^2\,\dd s\right)+O(h^8).
+   \label{eq:expansion}
+\end{align}
+For all sufficiently large \(n\) there are at least two stationary convex \(n\)-gons, counted without a marked vertex. If the oval is real analytic, the difference between any two of their normalized costs is \(O(e^{-c n})\) for some \(c>0\), uniformly in \(q\).
+\end{theorem}
+
+\begin{theorem}\label{th:cross}
+Let \(E\) be an ellipse of the same affine length as a nonelliptic oval \(K\). Define
+\[
+  \rho=\frac{L}{2\pi},\qquad a=\rho^2\bar k,\qquad
+  b=\frac{\rho^4}{L}\int_0^L k^2\,\dd s.
+\]
+Then \(a<1<b\). For all sufficiently large \(n\) there is exactly one \(q_n\in(0,1)\) at which the two best errors coincide. More precisely,
+\begin{align}
+ \operatorname{sgn}\bigl(\mathcal D_n(E,q)-\mathcal D_n(K,q)\bigr)
+   &=\operatorname{sgn}(q_n-q), \label{eq:sign}\\
+ q_n&=\frac23+\frac{b-1}{84(1-a)}
+             \left(\frac{2\pi}{n}\right)^2+O(n^{-4}). \label{eq:cross}
+\end{align}
+The thresholds eventually decrease strictly to \(2/3\).
+\end{theorem}
+
+\begin{corollary}\label{th:recognition}
+Fix any positive penalties and let \(E\) be an ellipse of arbitrary size. If \(D_n(K)-D_n(E)=o(n^{-6})\) along an unbounded sequence, then \(K\) is an area-preserving affine image of \(E\). For \(q\ne 2/3\), \(o(n^{-4})\) already suffices. Either conclusion holds with any stationary convex \(n\)-gon of \(K\) in place of an optimizer for each \(n\).
+\end{corollary}
+
+For unit penalties the three coefficients before normalization are \(c_3=1/32,\ c_5=1/512,\ c_7=11/122880\), where \(c_i=(1-q)C_i\). The leading term is the planar formula of L.~Fejes T\'oth recorded in \cite[Eq.~(1.1)]{ludwig}. For inscribed and circumscribed polygons, Ludwig \cite{ludwig94} computed the second terms, and Baracco, Bernardi and Nardi \cite{bbn} computed third terms and used them to recognize ellipses. Our edges cut across the oval. Both position and slope of each line are free. A separate equation then matches successive vertices. The last term in parentheses in \eqref{eq:expansion} measures the gain from adjusting the cell lengths.
+
+The case \(q=2/3\) explains why one needs the sixth order. Every smooth oval loses the fourth-order term, so the data no longer give the mean affine curvature. Section~\ref{sec:hill} will recover a strict inequality from the mean square alone, using both independent solutions of a periodic differential equation. The uniqueness of the crossing requires one more precaution. The optimal polygon can switch as the penalties vary. We will compare the costs at every phase before taking a minimum.
+
+For smooth ordinary billiards the common asymptotic invariants go back to Marvizi and Melrose \cite{mm}. For analytic twist maps and billiards, exponentially small differences between periodic actions were studied by Mart\'in, Ram\'irez-Ros and Tamarit-Sariol \cite{mrt}. Below we reduce the free area problem to the critical points of a single periodic function, with estimates that hold even as the two crossings of a side merge.
+
+\section{A balanced segment when the crossings coalesce}\label{sec:cell}
+
+The affine normals give coordinates on a collar of the oval,
+\[
+ B(s,u)=\gamma(s)+u\gamma''(s),\qquad
+ [B_s,B_u]=1-k(s)u .
+\]
+Compactness, embeddedness and transversality give a fixed collar on which \(B\) is one-to-one and the Jacobian is positive. Positive \(u\) points inward. Between the fibers at \(m-t/2\) and \(m+t/2\), let a line be a graph of height \(u(s)\). Put \(P(s)=u(s)-k(s)u(s)^2/2\). The normalized area cost of this strip is
+\begin{equation}
+ \frac{1}{1-w^2}\int_{m-t/2}^{m+t/2}
+               \bigl(w^{-1}\max(P(s),0)-P(s)\bigr)\,\dd s .
+ \label{eq:strip}
+\end{equation}
+If \(w\) tends to zero, the two crossings of a balanced line coalesce. If \(w\) tends to one, the cost before normalization tends to zero. The next lemma removes both singularities.
+
+\begin{lemma}\label{lem:cell}
+For all sufficiently small \(t>0\) and every \(0<w<1\) there is a balanced segment in the cell, a forward step of \(T\), with exterior endpoints. Its cost \(J(m,t)\) in \eqref{eq:strip} divided by \(t^3\) extends smoothly across \(t=0\) and to \(0\le w\le1\), evenly in \(t\), analytically for an analytic oval. For a smooth \(D_7\) depending only on \(w\),
+\begin{equation}
+ J(m,t)=C_3t^3+C_5 k(m)t^5+
+       \bigl(C_7 k(m)^2+D_7 k''(m)\bigr)t^7+O(t^9).
+ \label{eq:cell}
+\end{equation}
+With the exterior densities \(p_\pm=-P(m\pm t/2)/(1-w^2)\),
+\begin{equation}
+    p_\pm=J_t\pm\tfrac12J_m
+     =3C_3 t^2+5C_5 k(m)t^4+O(t^5).
+    \label{eq:momenta}
+\end{equation}
+The expansions are uniform with all derivatives in \(m,w\).
+\end{lemma}
+
+\begin{proof}
+Use the origin \(\gamma(m)\) and the basis \((\gamma'(m),\gamma''(m))\). Write \(x,y\) for the coordinates of the curve in this frame. Put \(s=m+tz\) and set
+\[
+ \Gamma(z)=(X(z),Y(z))=\left(x(m+tz)/t,\ y(m+tz)/t^2\right).
+\]
+This extends smoothly to the parabola \((z,z^2/2)\) at \(t=0\). The coordinates of \(B(m+tz,t^2 U)\) in the scaled plane are \(\Gamma(z)+U\Gamma''(z)\), with derivatives in \(z\).
+
+Instead of moving the line, choose the two crossings at \(z_\pm=\xi\pm w d\). The side balance extends their chord to the two points
+\[
+ Z_\pm=\frac{\Gamma(\xi+wd)+\Gamma(\xi-wd)}2
+        \ \pm\ \frac{\Gamma(\xi+wd)-\Gamma(\xi-wd)}{2w}.
+\]
+The divided difference is smooth through \(w=0\), with value \(d\Gamma'(\xi)\). Require
+\begin{equation}
+ [Z_\pm-\Gamma(\pm1/2),\Gamma''(\pm1/2)]=0 .
+ \label{eq:ends}
+\end{equation}
+On the parabola these equations reduce to \(\xi\pm d=\pm1/2\), independently of \(w\). Their Jacobian in \(\xi,d\) is invertible. The implicit function theorem on the compact parameter set gives a single smooth branch near \((0,1/2)\), uniformly through both endpoints of the weight interval. For \(w=1\) the solution is exactly \((0,1/2)\). Consequently the distances \(z_-+1/2,\ 1/2-z_+\) have the factor \(1-w\) with positive quotients close to \(1/2\). For \(0<w<1\) both crossings are interior, ordered, and the arc between them turns by less than \(\pi\).
+
+The extended segment tends to a horizontal segment in scaled coordinates. Its graph height \(U(z)\) is smooth on the closed parameter range, by transversality to \(\Gamma''(z)\). On the parabola it is \(w^2/8-z^2/2\). Its endpoint values vanish at \(w=1\), so after division by \(1-w^2\) they are uniformly close to \(-1/8\) for small \(t\). Strict convexity gives precisely the two indicated crossings. Put
+\[
+ A(z)=U(z)-t^2 k(m+tz)U(z)^2/2 .
+\]
+The normalized cost divided by \(t^3\) is
+\[
+ \frac{1}{1-w^2}\left(
+     \int_{-d}^{d} A(\xi+wy)\,\dd y-\int_{-1/2}^{1/2}A(z)\,\dd z\right).
+\]
+The numerator is smooth through \(w=0\) and vanishes identically at \(w=1\). Division preserves smoothness, as well as analyticity in the analytic case. Reflection of the scaled first coordinate interchanges the two ends under \(t\mapsto -t,\ z\mapsto-z\). Thus the quotient is even in \(t\).
+
+The equation for a coordinate \(Z\) of \(\Gamma\) is
+\[
+ Z'''=-t^2 k(m+tz)Z',\qquad
+ t^2 k(m+tz)=t^2 k(m)+zt^3 k'(m)+\tfrac12 z^2 t^4 k''(m)+O(t^5).
+\]
+The initial data are independent of \(m,t\). Differentiating the equation at \(t=0\) gives the Taylor coefficients through degree four using only the displayed terms. The implicit equations inherit this dependence. Thus the only possible contributions at degree four are proportional to \(k(m)^2\) and \(k''(m)\). Evenness gives the form in \eqref{eq:cell}.
+
+On the unit circle the segment is symmetric about the central radius by local uniqueness. Copies for \(t=2\pi/n\) form a regular stationary polygon. Formula~\eqref{eq:diskerror} gives
+\[
+ (1-q)J(m,t)=g\arctan\bigl(\tan(t/2)/g\bigr)-t/2
+ \qquad (t=2\pi/n).
+\]
+Values along this sequence determine the Taylor coefficients. The derivative of the right hand side is
+\(
+ \tfrac12\bigl((1-(1-q)\sin^2(t/2))^{-1}-1\bigr).
+\)
+Expansion and \(k=1\) give \(C_3,C_5,C_7\).
+
+Finally, varying the line with its bounding fibers fixed gives \eqref{eq:variation} divided by \(\beta(1-q)\). At each endpoint the swept strip differs from its linearization by a triangle of second-order area, by transversality. The side balance makes this variation vanish. When a bounding fiber moves, the motion of the line therefore drops out. Differentiating the limits in \eqref{eq:strip} gives \(p_\pm=J_t\pm J_m/2\). Smooth division extends the identity to the limiting weights.
+\end{proof}
+
+\section{One phase for every stationary polygon}\label{sec:phase}
+
+For consecutive vertices on fibers \(s_j,s_{j+1}\) write
+\(t_j=s_{j+1}-s_j\) and \(m_j=(s_j+s_{j+1})/2\). On a cyclic mesh
+\(s_n=s_0+L\) with small positive steps consider, suppressing the parameter \(w\),
+\[
+             \mathcal J(s)=\sum_{j=0}^{n-1} J(m_j,t_j).
+\]
+There are initially two proposed vertices at each fiber. The derivative of \(\mathcal J\) with respect to \(s_j\) is the difference between the incoming \(p_+\) and the outgoing \(p_-\). On a fixed fiber the exterior density is strictly monotone in the height. Thus the critical point equations say exactly that the vertices agree.
+
+\begin{lemma}\label{lem:mesh}
+For all sufficiently large \(n\) every stationary convex \(n\)-gon is obtained from such a critical mesh, and uniformly
+\[
+           t_j=h+O(h^3),\qquad t_{j+1}-t_j=O(h^4).
+\]
+Conversely any critical mesh with \(h/2\le t_j\le 2h\) gives a stationary convex polygon of cost \(\beta(1-q)\mathcal J(s)\). All bounds and the threshold in \(n\) are uniform in \(0<w<1\).
+\end{lemma}
+\begin{proof}
+First fix a starting fiber \(s\). In \eqref{eq:momenta} take \(m=s+t/2\). The starting density is \(3C_3t^2+O(t^4)\), with derivative \(6C_3t+O(t^3)>0\). Uniformly in \(s,w\), this parametrizes a whole one-sided neighborhood of the inner boundary in the coordinates \((s,p_-)\). Its physical width can shrink with \(1-w^2\). Each local line is the unique forward balanced segment at that point. At the next fiber, equality of the two densities gives a step \(t'\) with \(t'/t\to 1\). The leading terms then give \(t'-t=O(t^3)\). In the fourth-order terms the two curvatures differ by \(O(t)\), and \((t')^4-t^4=O(t^6)\). Substitution gives the sharper bound
+\begin{equation}
+                     |t'-t|\le C t^4.                     \label{eq:step}
+\end{equation}
+
+To start the iteration uniformly, enclose \(K\) in a disk of radius \(R_0\) and clip the polygon by the concentric disk of radius \(2R_0\). The perimeter of the intersection is at most \(4\pi R_0\), by monotonicity of convex perimeter. Each side meets \(K\), so every side contributes a segment. Some clipped edge has length at most \(4\pi R_0/n\). For large \(n\) it is the full edge, since a side reaching the larger circle contributes at least \(R_0\).
+
+Its two crossings are separated by \(w\) times the side length. Distance from the side line to the oval, measured transversely at an endpoint of the side, is of order at most \((1-w^2)/n^2\). Indeed, take coordinates along the side and perpendicular to it, with the side centered at zero and of length \(l\). The short chord direction is uniformly close to the tangent at either crossing, so the nearby oval is a graph with uniformly bounded second derivative over the entire side. This follows from compactness and the local graph theorem, since nearby points on the oval have nearby parameters. The graph vanishes at \(\pm wl/2\), and interpolation at \(\pm l/2\) bounds its absolute value by \(C(1-w^2)l^2\). Changing to collar coordinates preserves this upper bound, since the height is smooth and zero on the oval. Thus the normalized starting density is \(O(n^{-2})\), even as \(w\) tends to one. This provides a first step \(t_0\le C_0/n\), by uniqueness of the forward branch. As long as the steps remain below \(2C_0/n\), their total drift in at most \(n\) steps is bounded by \(nC(2C_0/n)^4\). For large \(n\) this closes the induction. In particular the argument applies also to stationary polygons of unknown cost.
+
+Projection onto the affine arclength circle advances on each side and makes a positive integer number of turns. The winding about a fixed point well inside the oval equals the degree of the projection, by contracting the collar to the oval. A simple counterclockwise polygon has winding at most one, so \(\sum_j t_j=L\). Averaging the drift bound now gives the asserted estimates.
+
+Conversely, the critical mesh joins the local lines, one graph in each successive cell, into a simple closed curve. The slope of a side in the scaled frame of Lemma~\ref{lem:cell} is \(O(t^2)\), since it is horizontal on the parabola and the normalized data have no first-order term. In the unscaled frame at its midpoint the slope is therefore \(O(t^3)\). The tangent turns by at least a fixed multiple of \(h\) between successive midpoints. Thus all turns are positive and smaller than \(\pi\). This gives a convex cycle. Its boundary and the oval bound exactly the strips used in the cell costs, as is seen by following a fiber from the inner edge of the collar to the outer edge. The side balances give stationarity.
+\end{proof}
+
+\paragraph{Removing the common rotation.}
+Write the mesh uniquely, for a chosen lift and first vertex, as
+\[
+   s_j=\theta+jh+u_j,\quad \sum_j u_j=0,\qquad
+   v_j=(u_{j+1}-u_j)/h .
+\]
+The variable \(v\) ranges over vectors of mean zero. Write \(R v=u\) for the inverse difference on this subspace, extended to all vectors by first subtracting the mean. Let \(M u\) denote the vector of adjacent averages, \(B=MR\), and \(\Pi\) subtraction of the mean. Both \(R\) and its transpose have bounded supremum norms independently of \(n\). Indeed, taking partial sums and centering gives \(\|R\|_\infty\le 4L\), and the matrix is circulant, so the maximum absolute row and column sums agree. The same bounds hold for \(B,B^{\mathsf T}\).
+
+Write \(J(m,t)=C_3t^3+t^5 H(m,t)\), with \(H\) smooth and even in \(t\), and set
+\[
+    K_h(m,v)=(1+v)^5 H(m,h(1+v)),\qquad
+    m_j=\theta+(j+\tfrac12)h+(Bv)_j .
+\]
+For fixed \(\theta\), stationarity of \(\mathcal J/(nh^3)\) in \(v\) is equivalent to the fixed point equation
+\begin{equation}
+ v=-\frac1{6C_3}\Pi\left(3C_3 v^2+
+        h^2\left(\partial_v K_h+B^{\mathsf T}\partial_m K_h\right)\right).
+ \label{eq:fixed}
+\end{equation}
+The square and the derivatives of \(K_h\) are evaluated componentwise at the indicated entries. In particular, each differentiation of a midpoint costs a bounded operator, even though the mesh has \(n\) entries.
+
+On a sufficiently small fixed ball in supremum norm the right hand side has Lipschitz constant at most \(1/2\) for all large \(n\). Indeed the quadratic term contributes \(O(\|v\|_\infty)\), and all derivatives up to order two of \(K_h\) on these arguments are uniformly bounded, including at the limiting weights. The value at zero is \(O(h^2)\). We obtain a unique solution \(v(\theta)\) there, smooth in \(\theta\) and \(w\), with norm \(O(h^2)\) along with its first \(w\)-derivative. For the latter statement differentiate the fixed point equation. The inverse of the linearized left side after moving all terms to the left has norm at most two, by the same contraction estimate. By Lemma~\ref{lem:mesh} this accounts for every stationary convex polygon. Define
+\begin{equation}
+              F_n(\theta)=\mathcal J\bigl(\theta+jh+(Rv(\theta))_j\bigr).
+ \label{eq:phase}
+\end{equation}
+Here the argument denotes the full mesh. Varying \(\theta\) tests the remaining direction, so the critical points of \(F_n\) are precisely the phases of stationary convex polygons. Cyclic relabeling and uniqueness give period \(h\). The phase modulo \(h\) is intrinsic to the unmarked polygon. A maximum and a minimum supply two distinct polygons if \(F_n\) is nonconstant, and otherwise every phase works. In particular, since a global minimizer is stationary,\[
+                  \mathcal D_n(K,q)=\min_{\theta\bmod h}F_n(\theta).
+\]
+A noncritical mesh need not describe a polygon. At the minimum of the reduced function the remaining equation holds, so the equality follows without identifying noncritical values with polygonal costs.
+
+For a real analytic oval, the same contraction holds for complex \(\theta\) on a fixed strip and for small complex \(v\). Indeed the compact set of angles and real weights gives a uniform holomorphic neighborhood of the cell data, and the bound on \(B\) permits one to stay inside it by choosing the strip and ball sufficiently small. Iteration from zero gives holomorphic dependence. On a narrower strip of width \(\eta>0\) on either side of the real axis, \(F_n=O(nh^3)=O(h^2)\). Contour translation bounds its Fourier coefficient of index \(l\) in period \(h\) by \(Ch^2 e^{-2\pi |l|\eta/h}\). Summing over \(l\ne0\) proves the exponential bound.
+
+\section{Expansion to every order}\label{sec:series}
+
+The leading mesh is uniform in affine arclength. To compute the later coefficients we construct a periodic change of variable \(s=U(x)\) that makes the vertex equations hold to any prescribed order. The first correction is needed even for the first three terms of the cost.
+
+Put \(j(a,b)=J((a+b)/2,b-a)\), using the smooth odd continuation of \(J\) in its second variable. Thus \(j(a,b)=-j(b,a)\). For a lift \(U(x+L)=U(x)+L\) define
+\[
+   \mathcal E_h(U)(x)=\partial_2 j(U(x-h),U(x))+
+                         \partial_1 j(U(x),U(x+h)).
+\]
+This function is odd in \(h\) for fixed \(U\). The first term in its expansion is
+\[
+            -6C_3 h^3 U' U''.
+\]
+Indeed, the cubic cost contributes three times \(C_3\) times the difference of the squares of the two adjacent increments. The fifth-order cost contributes first at order \(h^5\). At \(U(x)=x\) that contribution is \(-4C_5h^5 k'(x)\), from differentiating both the midpoint and the length in \(C_5 k(m)t^5\).
+
+\begin{lemma}\label{lem:formal}
+For each \(N\geq 1\) there are unique smooth \(L\)-periodic functions \(f_2,\ldots,f_{2N}\) of mean zero, indexed by the even integers, such that
+\[
+ U_N(x)=x+\sum_{r=1}^N h^{2r}f_{2r}(x),\qquad
+             \mathcal E_h(U_N)=O(h^{2N+5}).
+\]
+They are consistent under truncation, and
+\begin{equation}
+              f_2'=-\frac{2C_5}{3C_3}(k-\bar k).
+              \label{eq:w2}
+\end{equation}
+\end{lemma}
+\begin{proof}
+Translation of the integration variable leaves \(\int_0^L j(U(x),U(x+h))\,\dd x\) unchanged. Differentiating under translation and shifting one term back gives
+\[
+              \int_0^L \mathcal E_h(U)(x) U'(x)\,\dd x=0.
+\]
+Suppose the terms before \(h^{2r+3}\) have been removed, starting with \(U_0(x)=x\). Since \(U_{r-1}'=1+O(h^2)\), the displayed identity makes the coefficient \(P\) at that order mean zero. Adding \(h^{2r}f_{2r}\) changes \(P\) to \(P-6C_3f_{2r}''\). A periodic primitive can be chosen to have mean zero, twice in succession. This determines \(f_{2r}\) uniquely. Oddness eliminates the next even order. For \(r=1\) the right hand side is \(-4C_5 k'\), giving \eqref{eq:w2}.
+\end{proof}
+
+\paragraph{Passing from a formal mesh to an actual one.}
+Sample \(U_N\) at \(\theta+jh\). The sampled mean of each \(f_{2r}\) is smaller than any power of \(h\), uniformly in \(\theta\). In fact the discrete average keeps only Fourier modes divisible by \(n\), and integration by parts bounds their coefficients by \(C_M(1+|l|)^{-M}\) for every \(M\). Subtract this small common offset from the displacements so that the phase is exactly \(\theta\). Smoothness preserves the residual estimate of Lemma~\ref{lem:formal}.
+
+Let \(v^*\) be the resulting vector of relative step errors. The gradient in \(v\) of the normalized action, with the mean scalar product \(n^{-1}\sum a_j b_j\), is obtained from the vertex residuals by applying \(h^{-3}\Pi R^{\mathsf T}\). Its supremum norm is \(O(h^{2N+2})\). This gradient is \(6C_3\) times the residual in \eqref{eq:fixed}. The contraction bound gives
+\[
+                \|v^*-v(\theta)\|_\infty=O(h^{2N+2}).
+\]
+The normalized objective has bounded derivative in this ball. Restoring the factor \(nh^3=Lh^2\), the action changes by at most \(O(h^{2N+4})\). Consequently
+\begin{equation}
+ F_n(\theta)=\frac1h\int_0^L j(U_N(x-h/2),U_N(x+h/2))\,\dd x
+                 + O(h^{2N+4}).                           \label{eq:average}
+\end{equation}
+Here we used the same Fourier estimate on the midpoint grid. For fixed \(N\) the integrand and each of its \(x\)-derivatives are bounded uniformly for small \(h\). The integral divided by \(h\) extends smoothly and evenly to zero. Since \(N\) is arbitrary this proves the common expansion, without needing convergence of a formal series.
+
+The approximation of \(F_n\) also holds after one differentiation in \(w\). Here is a direct check. The primitives above depend smoothly on \(w\) on the compact interval, so the sampled fixed point residual and its derivative are both \(O(h^{2N+2})\). If \(T_w\) denotes the right hand side of \eqref{eq:fixed} and \(e=v^*-T_w(v^*)\), differentiating the two equations gives
+\[
+ (I-DT_w(v))\partial_w(v^*-v)=
+ \partial_w e + (DT_w(v^*)-DT_w(v))\partial_w v^*
+      +(\partial_w T_w)(v^*)-(\partial_w T_w)(v).
+\]
+All second derivatives of this map are bounded in the supremum norm. The inverse on the left has norm at most two. The gradient estimate, the sampling argument and Taylor expansion therefore give the same precision for \(\partial_w F_n\). In particular the remainder in \eqref{eq:expansion} for a fixed phase can be differentiated once in \(q\) on any compact subinterval of \((0,1)\).
+
+\paragraph{The gain from the nonuniform mesh.}
+Take \(N=2\) and set \(f=f_2\). The cell in \eqref{eq:average} has
+\[
+ t=h+h^3 f'+h^5(f_4'+f'''/24)+O(h^7),\qquad
+ m=x+h^2 f+O(h^4).
+\]
+Insert \eqref{eq:cell}. The integrals of \(f',f_4',f'''\) and \(k''\) vanish. The coefficient of \(h^6\) is
+\[
+  C_7\int k^2\,\dd x+
+  \int\bigl(3C_3(f')^2+C_5(5kf'+k'f)\bigr)\,\dd x .
+\]
+Integration by parts replaces \(5kf'+k'f\) under the integral by \(4kf'\). Using \eqref{eq:w2} now gives \eqref{eq:expansion}. This completes the proof of Theorem~\ref{th:expansion}.
+
+\section{The two curvature moments and the crossing law}\label{sec:hill}
+
+Write \(\rho=L/(2\pi)\). The normalized curve \(z(x)=\rho^{-3/2}\gamma(\rho x)\) has period \(2\pi\) and satisfies
+\[
+          [z',z'']=1,\qquad z'''=-V z',\qquad
+          V(x)=\rho^2 k(\rho x).
+\]
+Thus \(V\) is a potential for Hill's equation. Both components of the tangent \(z'\) solve it, their Wronskian is one, and both integrate to zero because the curve closes. The last restriction will let us invert the second derivative on the modes of order at least two.
+
+All norms and averages in the following proposition use the probability measure \(\dd x/(2\pi)\).
+\begin{proposition}\label{prop:hill}
+Let \(V\) be a continuous real \(2\pi\)-periodic function. Suppose that
+\[
+                            -f''=Vf
+\]
+has two linearly independent periodic solutions of mean zero. Then
+\begin{equation}
+                \|V-1\|_2^2 \le 17\bigl(\|V\|_2^2-1\bigr).
+                \label{eq:potential}
+\end{equation}
+In particular the least possible mean square is one, attained only by \(V=1\).
+\end{proposition}
+\begin{proof}
+Write \(\nu=\|V\|_2\). For \(\nu\ge 9/8\), the triangle inequality and
+\((\nu+1)^2\le 17(\nu^2-1)\) suffice. Assume now \(\nu\le 9/8\). Write \(a\) for the average of \(V\), \(W=V-a\) and \(\sigma=\|W\|_2\).
+
+If \(r\) has Fourier coefficients zero at \(0,\pm1\), Parseval and Cauchy--Schwarz give
+\begin{equation}
+      \|r\|_2\le\tfrac14\|r''\|_2,\qquad
+      \|r\|_\infty\le
+      \left(2\sum_{m\ge2} m^{-4}\right)^{1/2}\|r''\|_2
+                 \le\tfrac5{12}\|r''\|_2.                 \label{eq:high}
+\end{equation}
+For the last constant retain \(m=2,3,4\) and bound the rest by
+\(\int_4^\infty u^{-4}\,\dd u\). A solution supported on these high modes would satisfy
+\(\|r''\|_2\le(5\nu/12)\|r''\|_2\) and hence vanish.
+
+In the complex span of the two solutions choose a nonzero one with coefficient at \(-1\) equal to zero. Its mean already vanishes. Its coefficient at \(1\) must be nonzero by the preceding argument, so normalize it to one and write \(f=e^{ix}+r\). Projecting the equation onto the high modes gives
+\[
+    \|r''\|_2\le\|We^{ix}+Vr\|_2\le\sigma+\tfrac{15}{32}\|r''\|_2.
+\]
+Consequently \(\|r\|_2\le 8\sigma/17\). The equation at frequency \(1\) now reads
+\[
+          1-a=\widehat{Wr}(1),\qquad |1-a|\le 8\sigma^2/17.
+\]
+It follows that
+\[
+    \nu^2-1=\sigma^2+(a-1)^2+2(a-1)
+       \ge \sigma^2/17+(a-1)^2 .
+\]
+This proves \eqref{eq:potential}. The constant potential has the two required solutions \(\cos x,\sin x\).
+\end{proof}
+
+\paragraph{The first moment.}
+For a closed strictly convex curve the mean \(a\) of \(V\) satisfies \(a\le1\), with equality precisely for ellipses. This bound is also a case of the analytic affine isoperimetric inequality of Chen, Howard, Lutwak, Yang and Zhang \cite[Theorem~1]{chlyz}. We give a short proof to explain where convexity enters.
+
+For a smooth periodic real function \(y\) consider
+\[
+             Q(y)=\int_0^{2\pi} ((y')^2-Vy^2)\,\dd x .
+\]
+Write \(z'=r(\cos\theta,\sin\theta)\). Strict convexity gives one full turn, and \(r^2\theta'=1\). The radial component of the differential equation gives \(r''+Vr=1/r^3\). Thus for \(y(x)=r(x)f(\theta(x))\), integration by parts gives
+\[
+            Q(y)=\int_0^{2\pi}(f_\theta^2-f^2)\,\dd\theta .
+\]
+Indeed the two terms after integrating the mixed derivative are \(r^2\theta'^2 f_\theta^2\) and \(-r(r''+Vr)f^2\), both with the same factor \(r^{-2}\). Fourier expansion shows that \(Q\) has only one negative direction, in the sense that a negative definite subspace has dimension at most one.
+
+Translate the origin inside the oval and put \(p=[z,z']>0\). Then \(p''+Vp=1\). Hence \(Q(p)=-\int p<0\), and \(p\) is orthogonal for this quadratic form to every function of mean zero. It follows that \(Q\) is nonnegative on functions of mean zero. Testing on \(\cos x,\sin x\) and adding gives \(2\pi(1-a)\ge0\). In case of equality, each test function lies in the kernel of the restriction, by polarization. Thus \((1-V)\cos x\) and \((1-V)\sin x\) are constants. Evaluating at zeros of the respective functions gives \(V=1\). Integrating \(z'''+z'=0\) then gives \(z=p_0+u\cos x+v\sin x\), with \([u,v]=1\). Conversely an ellipse has this normalized form, since affine length scales by the cube root of the positive determinant under linear changes. This proves the assertion about the first moment. To recover the bound from \cite{chlyz}, take their two functions to be \(r^3,1/r\) in the angle variable. Closure supplies the required orthogonality, and the displayed identity for \(Q(1)\) gives the curvature integral.
+
+\paragraph{Why there is only one crossing.}
+\begin{proof}[Proof of Theorem~\ref{th:cross}]
+The first moment bound and Proposition~\ref{prop:hill} give \(a<1<b\). Write
+\[
+ A_0=\frac{L}{\rho^2}(1-a)>0,\qquad
+ H(q)=\frac{L}{\rho^4}\left(C_7(1-b)+
+                   \frac{4C_5^2}{3C_3}(b-a^2)\right).
+\]
+For any phase \(\theta\) of \(K\), subtract its reduced cost from that of the ellipse. Uniformly for \(0<q<1\) the result is
+\begin{equation}
+  G_n(\theta,q)=\mathcal D_n(E,q)-F_n(\theta)
+          =h^4 A_0\,\frac{2-3q}{480}+h^6H(q)+O(h^8).
+  \label{eq:crossphase}
+\end{equation}
+The ellipse has constant reduced cost by symmetry and affine covariance. For \(K\) the actual difference of the optimal costs is \(\max_\theta G_n(\theta,q)\). Outside a fixed small interval about \(2/3\), every phase has the sign of \(2-3q\) for large \(n\). Inside that interval the derivative estimate in Section~\ref{sec:series} gives
+\[
+        \partial_q G_n(\theta,q)=-h^4 A_0/160+O(h^6).
+\]
+Thus for large \(n\) every phase decreases at rate at least \(h^4 A_0/320\). So does their maximum, by comparing at the maximizing phase of the larger argument. The maximum is continuous by compactness and has exactly one zero. This argument allows a change of optimizer at the crossing.
+
+At \(q=2/3\), \(H(q)=L(b-1)/(13440\rho^4)>0\). First \eqref{eq:crossphase} gives \(q_n=2/3+O(h^2)\), and substitution gives \eqref{eq:cross}. The displacement coefficient even has a universal lower bound. Equation~\eqref{eq:potential} reads \(b+1-2a\le 17(b-1)\), so \((b-1)/(84(1-a))\ge 1/672\). The positive leading displacement decreases by order \(n^{-3}\) in one step, dominating the \(O(n^{-4})\) remainders. In fact \(q_n\) has a full expansion in even powers of \(1/n\). After division by \(h^4\) the phase-independent coefficients determine successive corrections by the nonzero slope \(-A_0/160\). Truncation leaves a uniform error of the next even order, which the common slope bound converts into the same order of error in the root.
+\end{proof}
+
+\begin{proof}[Proof of Corollary~\ref{th:recognition}]
+The term \(C_3 L^3/n^2\) determines \(L\). At that length a nonellipse has a strict fourth-order gap for \(q\ne 2/3\) and a strict sixth-order gap for \(q=2/3\), by \eqref{eq:crossphase}. The estimates hold at every stationary phase. Equal affine lengths for two ellipses give an affine equivalence with determinant one.
+\end{proof}
+
+\paragraph{A quantitative sixth-order gap.}
+Return to the coefficients \(c_i=(1-q)C_i\), so that the outside penalty alone is divided out. After removing the factor \(L/\rho^4\), the coefficient of \(h^6\) in \(D_n/\beta\) is
+\[
+             B_q(a,b)=c_7 b-\frac{4c_5^2}{3c_3}(b-a^2).
+\]
+For \(V=1\) it is \(c_7\). Once the fourth-order coefficient agrees with that of an ellipse of the same affine length, we have \(c_5 a=c_5\). Under just this condition,
+\begin{equation}
+  c_7-B_q(a,b)\ \ge\ \lambda_q\|V-1\|_2^2,\qquad
+  \lambda_q=
+     \begin{cases}
+      \dfrac{9(1-q)(3-4q+3q^2)}{201600},&q\ne 2/3,\\[4pt]
+      \dfrac{1}{685440},&q=2/3 .
+     \end{cases}                                           \label{eq:detect}
+\end{equation}
+Indeed, away from \(2/3\) we have \(a=1\). Substitution gives equality, with positive coefficient \(4c_5^2/(3c_3)-c_7\). At \(q=2/3\) the left hand side is \((b-1)/40320\), and Proposition~\ref{prop:hill} applies. In particular, for these exceptional penalties the ellipse has strictly greater error, for all sufficiently large \(n\), than any fixed nonelliptic oval of the same affine length.
+
+
+The estimate is also geometric. After an area-preserving affine transformation, take \(z(0)=(1,0)\) and let \(z'(0),z''(0)\) equal the initial derivatives of \(e(x)=(\cos x,\sin x)\). Write \(\delta=\sqrt{(c_7-B_q)/\lambda_q}\) under the same fourth-order condition. Variation of constants gives
+\[
+       z'(x)-e'(x)=\int_0^x\sin(x-t)(1-V(t))z'(t)\,\dd t .
+\]
+On \([0,2\pi]\) the unnormalized integral of \(|1-V|\) is at most \(2\pi\delta\). Gronwall's inequality bounds \(|z'(t)|\) by \(\exp(\int_0^t |1-V|)\). Inserting this bound back into the integral and then integrating once gives
+\[
+     \|z'-e'\|_\infty \le e^{2\pi\delta}-1,\qquad
+     \|z-e\|_\infty \le 2\pi(e^{2\pi\delta}-1).
+\]
+
+\paragraph{Verification.}
+The accompanying Lean files prove the periodic-frame version of \eqref{eq:potential}, including the passage to Fourier coefficients, and the coefficient comparison in \eqref{eq:detect}. They also check the maximum argument and the error bound for the root under explicit phase estimates. The geometry, the asymptotic estimates supplying those inputs and the comparison of curves are proved in the text. As a numerical check independent of the derivation, the program \texttt{asymptotics.py} solves the two-crossing equations directly on ovals with support functions \(1+0.035\cos(3\theta)\) and \(1+0.015\cos(4\theta)\). It uses four weight ratios, including \(q=2/3\). For the latter oval with this weight, subtracting the leading term and dividing by \(h^6\) at \(n=512\) gives \(-0.000236822\), compared with the predicted \(-0.000236811\). Here the cost is divided by \(\beta\) alone.
+
+The program \texttt{crossing.py} compares a reflection-symmetric stationary branch with the ellipse of matching affine length. The measured values of \((q-2/3)(n/(2\pi))^2\) at equality are \(0.085078\) for the first oval at \(n=288\) and \(0.166774\) for the second at \(n=384\). Formula~\eqref{eq:cross} predicts limits \(0.085045\) and \(0.166737\). The stationary branch suffices for this test since the expansion is uniform over the phases.
+
+\section*{Acknowledgment}
+Zirun Nie proposed the research program and requested a substantive revision with formal checks. Astra, an OpenAI Codex assistant, identified the Heidelberg question, developed the secant construction and the proofs, derived the expansion and the periodic potential estimate, and prepared the text, numerical tests and Lean formalization.
+
+\begin{thebibliography}{99}
 \bibitem{at} P. Albers and S. Tabachnikov, \href{https://doi.org/10.2140/pjm.2024.330.1}{Monotone twist maps and Dowker-type theorems}, \emph{Pacific J. Math.} 330 (2024), 1--24.
+\bibitem{bbn} L. Baracco, O. Bernardi and A. Nardi, \href{https://arxiv.org/abs/2311.01121}{Higher order terms of Mather's \(\beta\)-function for symplectic and outer billiards}, arXiv:2311.01121 (2023).
 \bibitem{bmp} P. Brass, W. Moser and J. Pach, \href{https://doi.org/10.1007/0-387-29929-7}{Research Problems in Discrete Geometry}, Springer (2005), discussion of weighted polygonal approximation.
 \bibitem{egg} H. G. Eggleston, \href{https://doi.org/10.1112/plms/s3-7.1.351}{Approximation to plane convex curves. I. Dowker-type theorems}, \emph{Proc. London Math. Soc.} (3) 7 (1957), 351--377.
+\bibitem{chlyz} W. Chen, R. Howard, E. Lutwak, D. Yang and G. Zhang, \href{https://arxiv.org/abs/math/0402083}{A generalized affine isoperimetric inequality}, arXiv:math/0402083 (2004).
+\bibitem{ludwig94} M. Ludwig, \href{https://doi.org/10.1007/BF01189576}{Asymptotic approximation of convex curves}, \emph{Arch. Math.} 63 (1994), 377--384.
+\bibitem{ludwig} M. Ludwig, \href{https://doi.org/10.1112/S0025579300007609}{Asymptotic approximation of smooth convex bodies by general polytopes}, \emph{Mathematika} 46 (1999), 103--125.
+\bibitem{mrt} P. Mart\'in, R. Ram\'irez-Ros and A. Tamarit-Sariol, \href{https://doi.org/10.1088/0951-7715/29/1/198}{On the length and area spectrum of analytic convex domains}, \emph{Nonlinearity} 29 (2016), 198--231.
+\bibitem{mm} S. Marvizi and R. Melrose, \href{https://doi.org/10.4310/jdg/1214437138}{Spectral invariants of convex planar regions}, \emph{J. Differential Geom.} 17 (1982), 475--502.
 \bibitem{heid} S. Tabachnikov, contribution on approximation by polygons in B. Albach et al., \href{https://arxiv.org/abs/2602.12896}{Open problems in billiards and quantitative symplectic geometry}, arXiv:2602.12896 (2026), subsection on symmetric-difference approximation.
 \end{thebibliography}
 \end{document}

@@ -1,0 +1,48 @@
+equal_harmonic_3 expected 4.3682473218e-04
+n=  24  measured=2.5460554864e-04  diff=-1.82219e-04  closure=2.00e-55
+n=  48  measured=4.3496138845e-04  diff=-1.86334e-06  closure=2.52e-44
+n=  96  measured=4.3639193459e-04  diff=-4.32798e-07  closure=1.03e-49
+n= 192  measured=4.3671715247e-04  diff=-1.07580e-07  closure=4.00e-55
+n= 384  measured=4.3679787555e-04  diff=-2.68566e-08  closure=2.00e-55
+equal_harmonic_4 expected 2.5880363376e-04
+n=  32  measured=1.4795007579e-04  diff=-1.10854e-04  closure=4.67e-42
+n=  64  measured=2.5583687258e-04  diff=-2.96676e-06  closure=4.95e-47
+n= 128  measured=2.5807514044e-04  diff=-7.28493e-07  closure=1.80e-52
+n= 256  measured=2.5862217506e-04  diff=-1.81459e-07  closure=4.00e-55
+n= 512  measured=2.5875831030e-04  diff=-4.53235e-08  closure=4.00e-55
+vanishing_fourth_harmonic_3 expected -1.8585098958e-04
+n=  24  measured=-2.4073260221e-04  diff=-5.48816e-05  closure=2.00e-49
+n=  48  measured=-1.8636879276e-04  diff=-5.17803e-07  closure=3.00e-55
+n=  96  measured=-1.8597138147e-04  diff=-1.20392e-07  closure=1.60e-55
+n= 192  measured=-1.8588094996e-04  diff=-2.99604e-08  closure=2.00e-55
+n= 384  measured=-1.8585847117e-04  diff=-7.48159e-09  closure=3.00e-55
+vanishing_fourth_harmonic_4 expected -2.3681089662e-04
+n=  32  measured=-2.6923501764e-04  diff=-3.24241e-05  closure=6.94e-53
+n=  64  measured=-2.3751365279e-04  diff=-7.02756e-07  closure=1.00e-55
+n= 128  measured=-2.3698347824e-04  diff=-1.72582e-07  closure=2.00e-55
+n= 256  measured=-2.3685389351e-04  diff=-4.29969e-08  closure=4.00e-55
+n= 512  measured=-2.3682163663e-04  diff=-1.07400e-08  closure=2.00e-55
+small_g_harmonic_3 expected -9.0386688367e-05
+n=  24  measured=-1.1934622319e-04  diff=-2.89595e-05  closure=1.07e-42
+n=  48  measured=-9.0564581447e-05  diff=-1.77893e-07  closure=8.98e-49
+n=  96  measured=-9.0426413507e-05  diff=-3.97251e-08  closure=2.50e-54
+n= 192  measured=-9.0396550557e-05  diff=-9.86219e-09  closure=3.00e-55
+n= 384  measured=-9.0389149642e-05  diff=-2.46127e-09  closure=3.00e-55
+small_g_harmonic_4 expected -1.2307302208e-04
+n=  32  measured=-1.3997066799e-04  diff=-1.68976e-05  closure=4.94e-46
+n=  64  measured=-1.2335272170e-04  diff=-2.79700e-07  closure=1.82e-51
+n= 128  measured=-1.2314137105e-04  diff=-6.83490e-08  closure=3.00e-55
+n= 256  measured=-1.2309003483e-04  diff=-1.70128e-08  closure=1.50e-55
+n= 512  measured=-1.2307727064e-04  diff=-4.24857e-09  closure=2.00e-55
+large_g_harmonic_3 expected 1.9402689394e-03
+n=  24  measured=1.6706181662e-03  diff=-2.69651e-04  closure=1.20e-55
+n=  48  measured=1.9399509245e-03  diff=-3.18015e-07  closure=8.72e-43
+n=  96  measured=1.9402420796e-03  diff=-2.68598e-08  closure=3.41e-48
+n= 192  measured=1.9402632765e-03  diff=-5.66287e-09  closure=8.60e-54
+n= 384  measured=1.9402675887e-03  diff=-1.35074e-09  closure=9.00e-55
+large_g_harmonic_4 expected 1.6100493140e-03
+n=  32  measured=1.4426269640e-03  diff=-1.67422e-04  closure=5.00e-55
+n=  64  measured=1.6063524752e-03  diff=-3.69684e-06  closure=1.68e-45
+n= 128  measured=1.6091480223e-03  diff=-9.01292e-07  closure=5.95e-51
+n= 256  measured=1.6098251699e-03  diff=-2.24144e-07  closure=8.00e-55
+n= 512  measured=1.6099933510e-03  diff=-5.59630e-08  closure=5.00e-55
