@@ -42,4 +42,4 @@ Astra, an OpenAI Codex assistant, developed the constructions and proofs, prepar
 
 Zirun Nie. A secant map for best polygonal approximation. Preprint, version 2.0, 19 December 2026. [Fixed version](https://github.com/GhoulRabbit/secant-polygon-approximation/tree/v2.0) · [Original version of 10 December 2026](https://github.com/GhoulRabbit/secant-polygon-approximation/tree/v1.0).
 
-PDF SHA-256 `d48b24a6d9d96fc50833b3bb1aa2a572b45defefb098d26e46eb67ccdf121d99`.
+PDF SHA-256 `52bfe17fa25ece81c9368a637bff2c4680a9dbb039a062869d801783c39a6520`.

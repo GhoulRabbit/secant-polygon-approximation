@@ -30,7 +30,7 @@
 \noindent\textbf{Abstract.}
 We study convex polygons whose sides can cross a given oval. We construct an exact area-preserving map whose convex periodic orbits are precisely the stationary polygons for a weighted symmetric-difference loss. The minimum periodic action gives the optimal error for each number of sides, answering a question of Tabachnikov. For a smooth oval all stationary convex \(n\)-gons have the same error expansion to every algebraic order. For an analytic oval their costs differ by exponentially little. We compare an ellipse with any nonelliptic oval of the same affine length. For all sufficiently large \(n\), varying the relative penalty reverses the ordering of their best errors exactly once. We determine the displacement of the crossing from its limit through a sixth-order expansion and a quantitative inequality for a periodic Hill equation.
 
-\section{The quarter points of a side}
+\section{Stationary polygons and quarter points of the sides}
 Let \(K\) be a compact planar convex body whose boundary is a \(C^2\) simple closed curve of strictly positive curvature. Call this boundary an oval and orient it counterclockwise. Write \(|E|\) for area. Among convex polygons \(P\) with at most \(n\) sides consider the minimum
 \begin{equation}
   D_n(K)=\min_P E_K(P),\qquad
@@ -110,7 +110,7 @@ Variation of \(a\) alone gives \((\dd x,\dd y)=(A\,\dd a,-\tau\,\dd a)\). Variat
 The stipulated trace and determinant give two distinct fixed eigenvalues. Each endpoint derivative has rank one and kills the eigenline corresponding to the other endpoint. Each image is locally a regular curve by the constant rank theorem. The two tangent directions at the image points are the two distinct eigenlines, since the derivatives are scalar polynomials in \(DF\). Coordinates along the two curves supply local product coordinates because the kernels intersect trivially. Substitution recovers \(F\).
 \end{proof}
 
-\section{First variation and the missing caps}
+\section{First variation and cap areas}
 For a genuine \(m\)-gon, move one supporting line while the other supporting lines stay fixed. The \(m\) vertices and the combinatorial type persist under all sufficiently small such variations. With arclength \(l\) along the chosen edge \(e\), the possible signed outward normal velocities are all affine functions \(V(l)\), obtained by translating and rotating that line. Using
 \[
   E_K(P)=\alpha|K|+\beta|P|-(\alpha+\beta)|K\cap P|
@@ -390,7 +390,7 @@ Projection onto the affine arclength circle advances on each side and makes a po
 Conversely, the critical mesh joins the local lines, one graph in each successive cell, into a simple closed curve. The slope of a side in the scaled frame of Lemma~\ref{lem:cell} is \(O(t^2)\), since it is horizontal on the parabola and the normalized data have no first-order term. In the unscaled frame at its midpoint the slope is therefore \(O(t^3)\). The tangent turns by at least a fixed multiple of \(h\) between successive midpoints. Thus all turns are positive and smaller than \(\pi\). This gives a convex cycle. Its boundary and the oval bound exactly the strips used in the cell costs, as is seen by following a fiber from the inner edge of the collar to the outer edge. The side balances give stationarity.
 \end{proof}
 
-\paragraph{Removing the common rotation.}
+\paragraph{Elimination of the common rotation.}
 Write the mesh uniquely, for a chosen lift and first vertex, as
 \[
    s_j=\theta+jh+u_j,\quad \sum_j u_j=0,\qquad
@@ -458,7 +458,7 @@ Translation of the integration variable leaves \(\int_0^L j(U(x),U(x+h))\,\dd x\
 Suppose the terms before \(h^{2r+3}\) have been removed, starting with \(U_0(x)=x\). Since \(U_{r-1}'=1+O(h^2)\), the displayed identity makes the coefficient \(P\) at that order mean zero. Adding \(h^{2r}f_{2r}\) changes \(P\) to \(P-6C_3f_{2r}''\). A periodic primitive can be chosen to have mean zero, twice in succession. This determines \(f_{2r}\) uniquely. Oddness eliminates the next even order. For \(r=1\) the right hand side is \(-4C_5 k'\), giving \eqref{eq:w2}.
 \end{proof}
 
-\paragraph{Passing from a formal mesh to an actual one.}
+\paragraph{Realization of the formal mesh.}
 Sample \(U_N\) at \(\theta+jh\). The sampled mean of each \(f_{2r}\) is smaller than any power of \(h\), uniformly in \(\theta\). In fact the discrete average keeps only Fourier modes divisible by \(n\), and integration by parts bounds their coefficients by \(C_M(1+|l|)^{-M}\) for every \(M\). Subtract this small common offset from the displacements so that the phase is exactly \(\theta\). Smoothness preserves the residual estimate of Lemma~\ref{lem:formal}.
 
 Let \(v^*\) be the resulting vector of relative step errors. The gradient in \(v\) of the normalized action, with the mean scalar product \(n^{-1}\sum a_j b_j\), is obtained from the vertex residuals by applying \(h^{-3}\Pi R^{\mathsf T}\). Its supremum norm is \(O(h^{2N+2})\). This gradient is \(6C_3\) times the residual in \eqref{eq:fixed}. The contraction bound gives
@@ -480,7 +480,7 @@ The approximation of \(F_n\) also holds after one differentiation in \(w\). Here
 \]
 All second derivatives of this map are bounded in the supremum norm. The inverse on the left has norm at most two. The gradient estimate, the sampling argument and Taylor expansion therefore give the same precision for \(\partial_w F_n\). In particular the remainder in \eqref{eq:expansion} for a fixed phase can be differentiated once in \(q\) on any compact subinterval of \((0,1)\).
 
-\paragraph{The gain from the nonuniform mesh.}
+\paragraph{Error reduction for the nonuniform mesh.}
 Take \(N=2\) and set \(f=f_2\). The cell in \eqref{eq:average} has
 \[
  t=h+h^3 f'+h^5(f_4'+f'''/24)+O(h^7),\qquad
@@ -561,7 +561,7 @@ Indeed the two terms after integrating the mixed derivative are \(r^2\theta'^2 f
 
 Translate the origin inside the oval and put \(p=[z,z']>0\). Then \(p''+Vp=1\). Hence \(Q(p)=-\int p<0\), and \(p\) is orthogonal for this quadratic form to every function of mean zero. It follows that \(Q\) is nonnegative on functions of mean zero. Testing on \(\cos x,\sin x\) and adding gives \(2\pi(1-a)\ge0\). In case of equality, each test function lies in the kernel of the restriction, by polarization. Thus \((1-V)\cos x\) and \((1-V)\sin x\) are constants. Evaluating at zeros of the respective functions gives \(V=1\). Integrating \(z'''+z'=0\) then gives \(z=p_0+u\cos x+v\sin x\), with \([u,v]=1\). Conversely an ellipse has this normalized form, since affine length scales by the cube root of the positive determinant under linear changes. This proves the assertion about the first moment. To recover the bound from \cite{chlyz}, take their two functions to be \(r^3,1/r\) in the angle variable. Closure supplies the required orthogonality, and the displayed identity for \(Q(1)\) gives the curvature integral.
 
-\paragraph{Why there is only one crossing.}
+\paragraph{Uniqueness of the crossing.}
 \begin{proof}[Proof of Theorem~\ref{th:cross}]
 The first moment bound and Proposition~\ref{prop:hill} give \(a<1<b\). Write
 \[
@@ -621,7 +621,7 @@ The accompanying Lean files prove the periodic-frame version of \eqref{eq:potent
 The program \texttt{crossing.py} compares a reflection-symmetric stationary branch with the ellipse of matching affine length. The measured values of \((q-2/3)(n/(2\pi))^2\) at equality are \(0.085078\) for the first oval at \(n=288\) and \(0.166774\) for the second at \(n=384\). Formula~\eqref{eq:cross} predicts limits \(0.085045\) and \(0.166737\). The stationary branch suffices for this test since the expansion is uniform over the phases.
 
 \section*{Acknowledgment}
-Zirun Nie proposed the research program and requested a substantive revision with formal checks. Astra, an OpenAI Codex assistant, identified the Heidelberg question, developed the secant construction and the proofs, derived the expansion and the periodic potential estimate, and prepared the text, numerical tests and Lean formalization.
+I proposed the research program and requested a substantive revision with formal checks. Astra, an AI assistant from OpenAI, identified the Heidelberg question, developed the secant construction and the proofs, derived the expansion and the periodic potential estimate, and prepared the text, numerical tests and Lean formalization.
 
 \begin{thebibliography}{99}
 \bibitem{at} P. Albers and S. Tabachnikov, \href{https://doi.org/10.2140/pjm.2024.330.1}{Monotone twist maps and Dowker-type theorems}, \emph{Pacific J. Math.} 330 (2024), 1--24.
