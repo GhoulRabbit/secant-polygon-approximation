@@ -4,7 +4,9 @@ Zirun Nie · Qiuzhen College, Tsinghua University · Version 2.0 · 19 December 
 
 [Read the paper](paper.pdf) · [Paper page](https://ghoulrabbit.github.io/secant-polygon-approximation/) · [TeX source](paper.tex) · [Lean proof guide](lean/README.md) · [Cite this version](CITATION.cff)
 
-## Does an ellipse cost more to approximate than another oval?
+## Polygonal approximation of ovals
+
+Does an ellipse cost more to approximate than another oval?
 
 Fix two smooth, strictly positively curved ovals of equal affine length, exactly one of them an ellipse. Approximate each by a free convex n-gon. Charge α per unit area missed and β per unit area in excess. Let q = (β/(α+β))².
 
@@ -12,13 +14,17 @@ For every sufficiently large n there is exactly one threshold qₙ between zero 
 
 Every stationary convex n-gon has the same all-orders expansion, uniformly over 0 < q < 1 after normalization by β(1−q). For analytic ovals the variation in normalized cost is exponentially small. For any fixed penalties, agreement with an ellipse up to o(n⁻⁶) on an unbounded subsequence forces an area-preserving affine equivalence. For q ≠ 2/3, o(n⁻⁴) suffices.
 
-## Which billiard system describes the least symmetric-difference area?
+## Billiards for symmetric-difference approximation
+
+Which billiard system describes the least symmetric-difference area?
 
 [Tabachnikov’s Heidelberg question](https://arxiv.org/abs/2602.12896) asks for the dynamics behind free polygonal approximation. See also [Albers and Tabachnikov, page 22](https://doi.org/10.2140/pjm.2024.330.1). The secant map extends each chord about its midpoint by the factor (α+β)/β. For equal weights the two crossings sit at the quarter points of the side. The convex periodic orbits are exactly the stationary polygons. [Theorem 1.1](paper.pdf#page=2) gives the minimum action formula for every n ≥ 3.
 
 The new results in version 2 begin in [Section 5](paper.pdf#page=8). The weighted free problem complements the [inscribed and circumscribed higher-order formulas](https://arxiv.org/abs/2311.01121). A [rescaled chord](paper.pdf#page=10) gives uniform estimates through coalescing crossings. A [single periodic phase](paper.pdf#page=12) accounts for all convex stationary polygons. At q = 2/3 the whole fourth-order term vanishes, and [a Hill equation bound](paper.pdf#page=17) recovers strictness from the second moment.
 
-## 用多边形逼近卵形曲线的最小对称差面积，对应哪一种台球动力系统？
+## 多边形逼近的最小对称差与台球动力系统
+
+用多边形逼近卵形曲线的最小对称差面积，对应哪一种台球动力系统？
 
 海德堡问题允许多边形的边穿过曲线。漏掉和多出的面积同价时，最优多边形每条边的两个四等分点都在曲线上。把两点间的弦向两端等量延长，逐边延续，就得到一个保面积的割线映射。沿着凸周期轨道累加作用量，便可求出最小误差。
 
@@ -36,7 +42,7 @@ Run the following standalone checks with Python 3.10 or later from this director
 
 [python crossing.py](crossing.py) tests the predicted shift along symmetric stationary branches. [Eight numerical crossings](crossing.txt). These tests do not assume the selected branch is a global optimizer.
 
-Astra, an OpenAI Codex assistant, developed the constructions and proofs, prepared the manuscript and wrote the tests and Lean files.
+Astra, an AI assistant from OpenAI, developed the constructions and proofs, prepared the manuscript and wrote the tests and Lean files.
 
 ## Citation
 
